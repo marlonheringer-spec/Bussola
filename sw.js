@@ -2,7 +2,7 @@
 // O endereço github.io é compartilhado com outros apps (ex.: Pré-cadastro Territorial),
 // por isso só são apagados caches com o prefixo da Bússola.
 var PREFIXO = "bussola-fundiaria-";
-var CACHE_NAME = PREFIXO + "v7";
+var CACHE_NAME = PREFIXO + "v8";
 var CORE_ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", function(event){

@@ -1,4 +1,9 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}  .publicos{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 18px; }
+  .publico{ flex:1 1 180px; min-height:44px; padding:10px 14px; border-radius:10px; border:1px solid var(--line, currentColor);
+    background:transparent; color:inherit; font:inherit; font-weight:600; cursor:pointer; }
+  .publico[aria-pressed="true"]{ background:var(--accent-soft); border-color:var(--accent); color:var(--accent); }
+  .publico:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+</style></head><body>
 <title>Bússola Fundiária</title>
 <meta name="claude:search" content="Protótipo navegável de um orientador passo a passo para regularização fundiária de territórios protegidos no Brasil (unidades de conservação, territórios quilombolas, terras indígenas). A pessoa escolhe se é profissional técnico ou cidadão de comunidade tradicional, responde algumas perguntas sobre sua situação e recebe uma orientação narrativa — nunca um formulário de checklist nem uma decisão automática. Inclui um painel 'Sobre este protótipo' com a arquitetura funcional do aplicativo (módulos, lógica de diagnóstico, limites do que o sistema não faz). Parece um assistente de conversa com barra de progresso, não um site institucional.">
 <!-- PWA: permite "Adicionar à tela de início" / instalar como app no Android e no iPhone. -->
@@ -839,7 +844,7 @@
       contatos:[
         {
           nome:"FUNAI — Ouvidoria",
-          desc:"Canal oficial para denúncias, solicitações e dúvidas sobre terras indígenas.",
+          desc:"Canal oficial para denúncias, solicitações e dúvidas sobre terras indígenas. A Carta de Serviços da FUNAI traz outro telefone: (61) 3247-6301. Se um não atender, tente o outro.",
           telefone:"(61) 3247-6308",
           email:"ouvidoria@funai.gov.br",
           endereco:"Ed. Parque Cidade Corporate, SCS Quadra 09, Torre B, 2º andar, Asa Sul — Brasília/DF — CEP 70.308-200",
@@ -1139,33 +1144,19 @@
     },
     "indigena-estudo":{
       processo:"Estudos de Identificação e Delimitação", status:"verificado",
-      tecnico:{resumo:"Grupo Técnico, coordenado por antropólogo designado por portaria do Presidente da FUNAI, realiza estudos etno-histórico, sociológico, jurídico, cartográfico, ambiental e levantamento fundiário (Decreto 1.775/1996, art. 2º, §1º).",
-        quem:"FUNAI — Grupo Técnico; a comunidade indígena participa em todas as fases.",
-        doc:["Estudo antropológico de identificação","Estudos complementares (etno-histórico, sociológico, jurídico, cartográfico, ambiental)"],
-        atencao:["Órgãos públicos devem prestar informações em até 30 dias da publicação do ato que constitui o grupo técnico."]},
-      cidadao:{resumo:"Nessa fase, uma equipe da FUNAI — com um antropólogo à frente — visita e estuda a comunidade para entender a história e o uso tradicional da terra. A comunidade participa de todas as etapas desse estudo, não é algo feito só de fora.",
-        quem:"A FUNAI.", doc:[],
-        atencao:["Participem ativamente dessa fase — é quando a história de vocês é registrada oficialmente."]}
+      tecnico:{resumo:"Um antropólogo nomeado pela FUNAI faz o estudo de identificação, e um grupo técnico coordenado por antropólogo realiza os estudos complementares e o levantamento fundiário (Decreto 1.775/1996, art. 2º).", quem:"FUNAI (grupo técnico). A comunidade indígena participa de todas as fases.", etapas:["Portaria que nomeia o antropólogo e constitui o grupo técnico, com o prazo do estudo (art. 2º, caput e §1º) — Presidência da FUNAI", "Informações de órgãos públicos em 30 dias da publicação da portaria; entidades civis podem contribuir (art. 2º, §5º) — Órgãos públicos e entidades", "Participação da comunidade em todas as fases, representada conforme suas próprias formas (art. 2º, §3º) — Comunidade", "Estudos etno-histórico, sociológico, jurídico, cartográfico e ambiental (art. 2º, §1º) — Grupo técnico", "Aviso escrito com pelo menos 15 dias úteis para entrar em imóvel particular (Lei 14.701/2023, art. 12) — União", "Levantamento fundiário, com técnicos de órgão federal ou estadual designados em 20 dias, quando necessário (art. 2º, §2º) — Grupo técnico e órgão fundiário"], doc:["Portaria do grupo técnico", "Registro das reuniões com a comunidade"], atencao:["Estados, municípios e interessados já podem se manifestar desde o início do procedimento (art. 2º, §8º).", "Em área com povos isolados, a FUNAI pode restringir a entrada de terceiros (art. 7º)."]},
+      cidadao:{resumo:"Uma equipe da FUNAI vai conhecer a história de vocês e o uso da terra. A comunidade participa de tudo.", quem:"A FUNAI.", etapas:["Uma equipe da FUNAI, com um antropólogo, visita a comunidade", "Escolham, do jeito de vocês, quem vai falar pela comunidade", "Mostrem onde moram, plantam, pescam e caçam. Mostrem também os cemitérios e os lugares sagrados", "Chamem os mais velhos para contar a história do lugar", "Se algo ficou de fora, peçam que seja anotado no estudo"], doc:[], atencao:["O que a equipe registrar agora vai servir de prova até o fim. Participem de tudo."]}
     },
     "indigena-contestacao":{
       processo:"Publicação do RCID e fase de contestações", status:"verificado",
-      tecnico:{resumo:"Publicado resumo do relatório no Diário Oficial da União e do estado, com memorial descritivo e mapa; Estados, Municípios e demais interessados podem se manifestar em até 90 dias (Decreto 1.775/1996, art. 2º, §§7º-9º).",
-        quem:"FUNAI (publicação); Estados, Municípios e interessados (contestação); Ministro da Justiça (decisão em 30 dias).",
-        doc:["Razões instruídas com provas: títulos dominiais, laudos, pareceres, testemunhas, fotografias, mapas"],
-        atencao:[]},
-      cidadao:{resumo:"Se você recebeu uma notificação, é porque o relatório sobre a terra indígena já foi publicado oficialmente. Você tem até 90 dias para apresentar objeções com provas, se tiver algo a dizer sobre os limites propostos.",
-        quem:"Protocolo da FUNAI.",
-        doc:["Provas que apoiem sua posição, dentro do prazo de 90 dias"],
-        atencao:["Não deixe o prazo passar — procure orientação jurídica se tiver dúvidas."]}
+      tecnico:{resumo:"Publicado o resumo do relatório, estados, municípios e demais interessados podem se manifestar até 90 dias depois, para pedir indenização ou apontar vícios (Decreto 1.775/1996, art. 2º, §§7º a 9º).", quem:"FUNAI, Coordenação-Geral de Identificação e Delimitação: (61) 3247-6055, cgid@funai.gov.br. O serviço é gratuito.", etapas:["Conferência da data de publicação do resumo nos diários oficiais (art. 2º, §7º) — Interessado", "Contestação desde o início do procedimento até 90 dias após a publicação, para pedir indenização ou apontar vícios do relatório (art. 2º, §8º) — Estados, municípios e interessados", "Protocolo eletrônico da FUNAI; por e-mail ou presencial se o sistema estiver fora do ar — Interessado", "Acompanhamento e resposta da comunidade, com apoio jurídico (boa prática, não exigência da norma) — Comunidade", "Pareceres sobre as contestações e envio ao Ministro em 60 dias do fim do prazo (art. 2º, §9º) — FUNAI"], doc:["Razões fundamentadas", "Títulos dominiais, laudos e pareceres", "Declarações de testemunhas, fotografias e mapas"], atencao:["Contestar não garante indenização nem altera os limites por si só.", "A Lei 14.701/2023 assegura contraditório e ampla defesa (art. 6º). O STF limitou a participação de estados e municípios à fase instrutória em diante."]},
+      cidadao:{publicos:[{rotulo:"Somos da comunidade", resumo:"A FUNAI aprovou o estudo da terra de vocês e publicou o resumo. Agora outras pessoas podem reclamar.", quem:"A Defensoria Pública da União ou o Ministério Público Federal, para ajudar na resposta.", etapas:["A publicação é uma boa notícia: a FUNAI aprovou o estudo", "Outras pessoas têm 90 dias para reclamar", "Peçam à FUNAI para ver o que foi dito contra a demarcação", "Procurem a Defensoria Pública da União ou o Ministério Público Federal para ajudar na resposta"], doc:[], atencao:["Se receberem ameaças, avisem a FUNAI e a Polícia Federal. Em perigo, liguem 190."]},
+          {rotulo:"Ocupo ou sou vizinho da área", resumo:"Saiu um estudo dizendo que a área é terra indígena. Você tem 90 dias para apresentar o seu lado, com provas.", quem:"O protocolo da FUNAI. Para ajuda jurídica, um advogado ou a Defensoria Pública da União.", etapas:["Veja a data em que o resumo saiu no Diário Oficial. O prazo é de 90 dias a partir dela", "Olhe o mapa e confira se o seu imóvel está dentro", "Junte os papéis: documento da terra, fotos, recibos e nomes de testemunhas", "Escreva o que você contesta e por quê", "Entregue pelo protocolo da FUNAI na internet e guarde o comprovante. É de graça"], doc:["Documento da terra, se tiver", "Fotos e recibos", "Nomes de testemunhas"], atencao:["Não deixe o prazo passar.", "Receber a notificação não quer dizer que você tenha de sair agora."]}]}
     },
     "indigena-desintrusao":{
       processo:"Desintrusão de Terras Indígenas", status:"resumo",
-      tecnico:{resumo:"Comitê Interministerial de Desintrusão (Decreto 11.702/2023), coordenado pelo Ministério dos Povos Indígenas, planeja e executa medidas para garantir o uso exclusivo do território aos povos indígenas; a FUNAI atua apenas com poder de polícia administrativa, sem força de segurança.",
-        quem:"Comitê Interministerial (MPI); execução administrativa pela FUNAI; apoio de segurança pela Força Nacional/PF/Forças Armadas quando necessário.",
-        doc:[], atencao:["A fonte orçamentária e o órgão exato de indenizações não foram confirmados em fonte primária."]},
-      cidadao:{resumo:"Mesmo depois que a terra é oficialmente reconhecida, pode levar tempo até que pessoas de fora saiam de fato da área — isso é feito por um grupo do governo federal, com cuidado para não confundir isso com uma ação policial contra a comunidade.",
-        quem:"Um comitê do governo federal, com apoio da FUNAI.", doc:[],
-        atencao:["Essa fase pode ser lenta — procure manter contato com a FUNAI para acompanhar o andamento."]}
+      tecnico:{resumo:"O Comitê Interministerial de Desintrusão, coordenado pelo Ministério dos Povos Indígenas, planeja e coordena as medidas para garantir o usufruto exclusivo do território (Decreto 11.702/2023). As indenizações são pagas pela FUNAI, com recursos de regularização fundiária.", quem:"FUNAI e Ministério dos Povos Indígenas; MPF em caso de demora ou conflito.", etapas:["Conferência da situação: homologação, registro, ocupantes identificados e indenizações pendentes — FUNAI", "Fim do prazo de saída voluntária (IN FUNAI 02/2012, art. 22) — Ocupantes", "Plano de desintrusão, quando necessário (Decreto 11.702/2023, art. 2º) — Comitê Interministerial", "Apoio técnico ao plano (art. 5º) — Grupo Técnico, com FUNAI, INCRA, Ibama e Polícia Federal, entre outros", "Comunicação à população afetada (art. 2º) — Comitê Interministerial", "Retirada, com decisão judicial quando houver litígio — Órgãos federais e forças de segurança", "Vigilância para evitar nova invasão (boa prática, não exigência da norma) — FUNAI e comunidade"], doc:["Decreto de homologação e matrícula", "Lista de ocupantes", "Comprovantes de pagamento ou de notificação"], atencao:["O direito de retenção reconhecido pelo STF, ainda em disputa, pode adiar a saída de quem tem indenização a receber.", "APIB, MPF e DPU são convidados do Grupo Técnico, sem voto (art. 5º, §4º)."]},
+      cidadao:{resumo:"A terra já foi reconhecida, mas ainda tem gente de fora. O governo federal é quem deve retirar essas pessoas.", quem:"A FUNAI e o Ministério Público Federal.", etapas:["Perguntem à FUNAI quem ainda está na terra e o que falta para sair", "Quem tem direito a indenização recebe primeiro e depois tem um prazo para sair", "Se as pessoas não saírem, o governo federal faz um plano para retirá-las", "Anotem invasões, desmatamento e garimpo, com data, lugar e foto, só se for seguro", "Avisem a FUNAI e o Ministério Público Federal"], doc:[], atencao:["Não tentem tirar ninguém por conta própria. Se houver ameaça ou perigo, liguem 190 e avisem a Polícia Federal."]}
     },
 
     "estudo-fundiario-federal":{
@@ -1396,55 +1387,34 @@
 
     "indigena-demanda":{
       processo:"Identificação da Demanda Territorial", status:"lacuna",
-      tecnico:{resumo:"O Decreto 1.775/1996 trata o processo como sempre iniciado por ato da própria FUNAI — não existe, no decreto, uma fase formal de requerimento externo que inicie o processo. Na prática institucional, demandas chegam à FUNAI por petição de comunidades/organizações indígenas, recomendação do Ministério Público Federal ou decisão judicial, mas isso não está formalizado como fase do rito nas normas consultadas.",
-        quem:"FUNAI (decisão de abertura).", doc:[],
-        atencao:["Não confundir com a Declaração de Reconhecimento de Limites (DRL) — serviço oficial para imóveis vizinhos a terras já homologadas, não o requerimento de abertura do processo demarcatório."]},
-      cidadao:{resumo:"A lei não prevê um formulário simples para a comunidade 'pedir' a demarcação — na prática, isso chega à FUNAI por meio de um pedido da comunidade ou de suas organizações, por recomendação do Ministério Público Federal, ou por decisão da Justiça.",
-        quem:"Procure a FUNAI ou organizações indígenas e o Ministério Público Federal da sua região para apoio nesse primeiro passo.", doc:[],
-        atencao:["Essa é uma das etapas menos formalizadas do processo — buscar apoio de organizações com experiência ajuda bastante aqui."]}
+      tecnico:{resumo:"O Decreto 1.775/1996 não prevê um requerimento formal da comunidade: a demarcação começa por iniciativa da FUNAI (art. 1º). Na prática, a demanda chega por pedido da comunidade, recomendação do Ministério Público Federal ou decisão judicial, e a FUNAI a qualifica antes de abrir os estudos.", quem:"FUNAI (sede ou Coordenação Regional); MPF e DPU em caso de demora.", etapas:["Reivindicação por escrito, com o povo, as aldeias, a localização e o histórico de ocupação — Comunidade ou organização indígena", "Protocolo na FUNAI e guarda do número do processo — Comunidade", "Qualificação da reivindicação: etnia, população, localização e descrição da área (prática interna, sem previsão no Decreto 1.775/1996) — FUNAI", "Inclusão na lista de reivindicações por ordem de antiguidade (ADC 87, com recursos pendentes) — FUNAI", "Designação do antropólogo e do grupo técnico (Decreto 1.775/1996, art. 2º, caput e §1º) — Presidência da FUNAI", "Se houver demora sem justificativa, representação ao MPF ou pedido de atuação da DPU — Comunidade"], doc:["Carta da comunidade", "Mapa ou croqui da área", "Relatos dos mais velhos, fotos e registros antigos, se houver"], atencao:["O STF fixou prazo de um ano, contado do trânsito em julgado da ADC 87, para novos pedidos seguirem o rito da demarcação. O ponto está em disputa nos recursos: protocole o quanto antes.", "Pedido de revisão de limites de terra já demarcada voltou a ser possível: o STF declarou inconstitucional o art. 13 da Lei 14.701/2023.", "Não confirmado: os requisitos atuais da FUNAI para receber uma reivindicação. Consulte a Coordenação Regional.", "Não confundir com a Declaração de Reconhecimento de Limites (DRL), serviço para imóveis vizinhos a terras já homologadas."]},
+      cidadao:{resumo:"O primeiro passo é a comunidade pedir, por escrito, que a FUNAI estude a terra.", quem:"A FUNAI mais perto de vocês. Se demorar, o Ministério Público Federal ou a Defensoria Pública da União.", etapas:["Reúnam a comunidade e decidam juntos fazer o pedido", "Escrevam uma carta dizendo quem são vocês, onde vivem e por que a terra é de vocês. Se puderem, façam um desenho da área", "Entreguem a carta na FUNAI mais perto. Peçam o número do protocolo e guardem bem", "A FUNAI vai analisar o pedido e pode mandar alguém conversar com vocês", "Se a resposta demorar, procurem o Ministério Público Federal ou a Defensoria Pública da União. É de graça"], doc:["A carta da comunidade", "Um desenho ou mapa da área, se tiverem", "Fotos e papéis antigos, se tiverem"], atencao:["Não deixem para depois. O STF discute um prazo para novos pedidos.", "Se pensam em voltar para uma terra antiga, ou já voltaram, falem antes com a Defensoria Pública da União."]}
     },
     "indigena-rcid":{
-      processo:"Elaboração do RCID (Relatório Circunstanciado de Identificação e Delimitação)", status:"verificado",
-      tecnico:{resumo:"Concluídos os trabalhos de identificação e delimitação, o grupo técnico apresenta à FUNAI o RCID, caracterizando a terra indígena a ser demarcada, demonstrando as quatro situações do art. 231, §1º, da CF (habitação permanente, atividades produtivas, preservação ambiental, reprodução física e cultural).",
-        quem:"Grupo Técnico (elaboração); Presidente da FUNAI (aprovação).", doc:[],
-        atencao:["Não foi obtido o texto literal integral da Portaria nº 14/1996 (que detalha o conteúdo exigido do RCID) nesta pesquisa — apenas caracterização de fonte acadêmica secundária."]},
-      cidadao:{resumo:"A equipe técnica está fechando o relatório que vai comprovar, com base no que foi estudado, que a terra é de ocupação tradicional indígena — mostrando onde a comunidade mora, trabalha, preserva o ambiente e mantém sua cultura.",
-        quem:"O Grupo Técnico da FUNAI prepara; o Presidente da FUNAI aprova.", doc:[], atencao:[]}
+      processo:"Elaboração do RCID (Relatório Circunstanciado de Identificação e Delimitação)", status:"resumo",
+      tecnico:{resumo:"O grupo técnico reúne os estudos no RCID, com o conteúdo exigido pela Portaria MJ 14/1996, e a Presidência da FUNAI o aprova e manda publicar o resumo (Decreto 1.775/1996, art. 2º, §§6º e 7º).", quem:"Grupo técnico (elaboração); Presidência da FUNAI (aprovação e publicação).", etapas:["Redação nas sete partes da Portaria MJ 14/1996: dados gerais, habitação permanente, atividades produtivas, meio ambiente, reprodução física e cultural, levantamento fundiário e conclusão com os limites (art. 1º) — Grupo técnico", "Registro da manifestação da comunidade nas partes II a V e das razões para acolhê-la ou não (Portaria 14/1996, art. 2º) — Grupo técnico", "Carta topográfica com acessos e pontos de apoio (Portaria 14/1996, art. 3º) — Grupo técnico", "Entrega do relatório à FUNAI (Decreto 1.775/1996, art. 2º, §6º) — Grupo técnico", "Análise e aprovação do relatório — Presidência da FUNAI", "Publicação do resumo em 15 dias do recebimento, com memorial descritivo e mapa, nos diários oficiais da União e do estado, e afixação na prefeitura (art. 2º, §7º) — FUNAI"], doc:["Relatório circunstanciado", "Memorial descritivo", "Mapa"], atencao:["O relatório precisa demonstrar os quatro elementos do art. 231, §1º, da Constituição. A falta deles é o único fundamento para o Ministro desaprovar a identificação (art. 2º, §10, III)."]},
+      cidadao:{resumo:"A equipe está escrevendo o relatório que mostra que a terra é de vocês. É a hora de conferir o mapa.", quem:"A equipe da FUNAI que fez o estudo.", etapas:["A equipe escreve o relatório com tudo o que viu e ouviu", "Peçam para ver o mapa. Confiram se rios, roças, cemitérios e lugares sagrados estão dentro", "Se algo estiver errado, avisem a equipe por escrito e guardem uma cópia", "O presidente da FUNAI aprova o relatório", "O resumo e o mapa são publicados no Diário Oficial e colocados na prefeitura"], doc:[], atencao:["A hora de corrigir o mapa é antes da aprovação. Depois fica mais difícil."]}
     },
     "indigena-declaracao-limites":{
       processo:"Declaração dos Limites da Terra Indígena", status:"verificado",
-      tecnico:{resumo:"Em até 30 dias após o recebimento do procedimento (encaminhado pela FUNAI após a fase de contestação), o Ministro da Justiça e Segurança Pública decide: (I) declara os limites por portaria e determina a demarcação; (II) prescreve diligências complementares (90 dias); ou (III) desaprova a identificação e devolve os autos à FUNAI, por decisão fundamentada.",
-        quem:"Ministro de Estado da Justiça e Segurança Pública.", doc:[],
-        atencao:["Ponto de tensão institucional não resolvido: o Decreto 11.355/2023 chegou a atribuir ao Ministério dos Povos Indígenas competências sobre reconhecimento/demarcação, mas essa redação foi suprimida pelo Decreto 11.780/2023 — fontes de 2025-2026 confirmam que a competência de declarar limites permanece, na prática, do Ministro da Justiça, mas o ponto segue em disputa institucional."]},
-      cidadao:{resumo:"Depois que o prazo de 90 dias para contestações termina, o processo vai para o Ministro da Justiça, que tem até 30 dias para decidir: confirmar os limites e mandar demarcar, pedir mais estudos, ou devolver o processo para a FUNAI revisar.",
-        quem:"O Ministério da Justiça e Segurança Pública decide; a FUNAI acompanha.", doc:[],
-        atencao:["Essa decisão pode demorar — é uma fase de espera, sem muito o que a comunidade possa fazer além de acompanhar."]}
+      tecnico:{resumo:"O Ministro da Justiça e Segurança Pública recebe o procedimento da FUNAI e decide em 30 dias: declara os limites, pede diligências ou desaprova a identificação (Decreto 1.775/1996, art. 2º, §10).", quem:"Ministro da Justiça e Segurança Pública; MPF e DPU em caso de demora.", etapas:["Recebimento do procedimento, com os pareceres da FUNAI (art. 2º, §9º) — Ministério da Justiça e Segurança Pública", "Decisão em 30 dias (art. 2º, §10) — Ministro da Justiça", "Se aprovar: portaria que declara os limites e determina a demarcação (inciso I) — Ministro da Justiça", "Se faltar informação: diligências, a cumprir em 90 dias (inciso II) — FUNAI", "Se desaprovar: devolução à FUNAI por decisão fundamentada, limitada ao art. 231, §1º, da Constituição (inciso III) — Ministro da Justiça", "Se os prazos vencerem sem decisão: representação ao MPF ou medida judicial — Comunidade, MPF ou DPU"], doc:["Número do processo", "Pareceres da FUNAI sobre as contestações"], atencao:["Pela decisão do STF, a boa-fé das benfeitorias vai até a portaria declaratória. O tema da indenização ainda tem recursos pendentes."]},
+      cidadao:{resumo:"O processo está com o Ministro da Justiça, que decide se aceita os limites da terra.", quem:"A FUNAI, para saber do andamento. Se demorar, o Ministério Público Federal ou a Defensoria Pública da União.", etapas:["A FUNAI manda o processo para o Ministro da Justiça", "O Ministro tem 30 dias para decidir, mas na prática costuma demorar mais", "Ele pode aceitar os limites, pedir mais informações ou devolver o processo", "Se aceitar, sai uma portaria no Diário Oficial. Guardem uma cópia", "Se passar muito tempo, peçam ajuda ao Ministério Público Federal ou à Defensoria Pública da União"], doc:[], atencao:["A portaria é um passo muito grande, mas ainda não é o fim. Faltam os marcos, a assinatura do Presidente e o registro."]}
     },
     "indigena-demarcacao-fisica":{
       processo:"Demarcação Física", status:"resumo",
-      tecnico:{resumo:"A portaria do Ministro da Justiça que declara os limites já determina a demarcação. A demarcação material (marcos, picadas, placas, georreferenciamento) é executada pela FUNAI, seguindo normas técnicas de sua Coordenação-Geral de Geoprocessamento, por vezes com contratação de empresas de engenharia/topografia.",
-        quem:"FUNAI.", doc:[],
-        atencao:["Não foi possível acessar documentação técnica detalhada da FUNAI que descreva passo a passo o procedimento padrão de georreferenciamento — fica como lacuna a aprofundar."]},
-      cidadao:{resumo:"Agora é a parte mais 'de campo': equipes vão até o local colocar marcos físicos e placas delimitando onde começa e termina a terra indígena, de acordo com o que foi decidido oficialmente.",
-        quem:"A FUNAI executa esse trabalho em campo.", doc:[], atencao:[]}
+      tecnico:{resumo:"A portaria declaratória determina a demarcação. A FUNAI marca em campo os limites declarados e prepara o processo para a homologação.", quem:"FUNAI; INCRA no cadastro e no reassentamento de ocupantes.", etapas:["Planejamento dos trabalhos a partir dos limites da portaria declaratória — FUNAI", "Trabalho de campo nas divisas, com marcos e placas e acompanhamento da comunidade — FUNAI ou empresa contratada", "Memorial descritivo e mapa da área demarcada, comparados com a portaria — FUNAI", "Levantamento e avaliação das benfeitorias de ocupantes não indígenas, em regra depois da portaria — FUNAI e INCRA", "Prioridade no reassentamento dos ocupantes, conforme o levantamento e a lei (Decreto 1.775/1996, art. 4º) — INCRA", "Envio do processo para homologação (art. 5º) — FUNAI"], doc:["Portaria declaratória", "Mapa e memorial da demarcação"], atencao:["O Decreto 1.775/1996 não fixa prazo para a demarcação física.", "Não confirmado: a norma técnica atual da FUNAI para marcos, placas e georreferenciamento. Peça-a à FUNAI antes de executar ou fiscalizar o serviço."]},
+      cidadao:{resumo:"Os limites foram aceitos. Agora uma equipe marca a terra no chão.", quem:"A FUNAI.", etapas:["Uma equipe vai ao local marcar onde a terra começa e onde termina", "Escolham pessoas que conhecem bem as divisas para acompanhar o trabalho", "Confiram se os marcos e as placas estão nos lugares certos", "Se um marco estiver errado, avisem a FUNAI por escrito e mandem foto", "Depois disso, o processo segue para o Presidente da República assinar"], doc:[], atencao:["Não mudem marcos de lugar. Se alguém arrancar ou mudar um marco, avisem logo a FUNAI e a Polícia Federal."]}
     },
     "indigena-homologacao":{
       processo:"Homologação e Registro", status:"verificado",
-      tecnico:{resumo:"A demarcação, obedecido o procedimento administrativo do Decreto 1.775/1996, é homologada mediante decreto da Presidência da República. Em até 30 dias após a publicação do decreto de homologação, a FUNAI promove o registro em cartório imobiliário da comarca e na Secretaria do Patrimônio da União (SPU, hoje vinculada ao MGI).",
-        quem:"Presidência da República (homologação); FUNAI (registro).", doc:[],
-        atencao:["A referência do decreto ao 'Ministério da Fazenda' está desatualizada — a SPU está hoje vinculada ao Ministério da Gestão e da Inovação em Serviços Públicos (MGI)."]},
-      cidadao:{resumo:"O último passo formal é a Presidência da República confirmar oficialmente a demarcação (homologação) e, depois, a FUNAI registrar a terra em cartório, como qualquer outro imóvel.",
-        quem:"A Presidência da República homologa; a FUNAI faz o registro.", doc:[],
-        atencao:["Terra homologada e registrada não significa, necessariamente, que já está livre de ocupantes de fora — isso pode depender ainda da desintrusão."]}
+      tecnico:{resumo:"A demarcação é homologada por decreto do Presidente da República. Em 30 dias da publicação, a FUNAI promove o registro no cartório de imóveis e na Secretaria do Patrimônio da União (Decreto 1.775/1996, arts. 5º e 6º).", quem:"Presidência da República (homologação); FUNAI e SPU (registro).", etapas:["Conferência do processo e da demarcação física — FUNAI e ministérios competentes", "Decreto de homologação (art. 5º) — Presidente da República", "Registro no cartório de imóveis da comarca em 30 dias da publicação do decreto (art. 6º) — FUNAI", "Registro na Secretaria do Patrimônio da União, no mesmo prazo (art. 6º) — FUNAI e SPU", "Conferência da matrícula: a terra fica em nome da União, com posse permanente e usufruto exclusivo da comunidade (Constituição, arts. 20, XI, e 231, §2º) — FUNAI e comunidade"], doc:["Decreto de homologação", "Mapa e memorial", "Matrícula do imóvel e registro na SPU"], atencao:["A homologação reconhece um direito que já existia. O registro não retira os ocupantes: isso depende das indenizações e da desintrusão.", "Não confirmado: o caminho atual do processo entre a FUNAI e a Presidência antes do decreto.", "O decreto cita o Ministério da Fazenda, mas a SPU hoje está no Ministério da Gestão e da Inovação em Serviços Públicos (MGI)."]},
+      cidadao:{resumo:"Falta o Presidente da República confirmar a demarcação e a terra ser registrada.", quem:"A FUNAI.", etapas:["O Presidente da República assina um decreto confirmando a demarcação", "Depois do decreto, a FUNAI tem 30 dias para registrar a terra", "A terra é registrada no cartório da região e no patrimônio do governo federal", "Peçam à FUNAI uma cópia do decreto e da matrícula, e guardem bem"], doc:["O decreto do Presidente", "A matrícula da terra"], atencao:["No papel, a terra fica em nome da União. Isso é para proteger: ninguém pode vender nem comprar. O uso é só da comunidade.", "Pode ainda haver gente de fora na terra. A saída dessas pessoas é outra etapa."]}
     },
     "indigena-indenizacoes":{
-      processo:"Indenizações Legalmente Cabíveis", status:"verificado",
-      tecnico:{resumo:"CF/1988, art. 231, §6º: os atos que tenham por objeto a ocupação, o domínio e a posse de terra indígena são nulos e extintos, sem direito a indenização, salvo, na forma da lei, quanto às benfeitorias derivadas de ocupação de boa-fé.",
-        quem:"União (FUNAI/INCRA na avaliação).", doc:[],
-        atencao:["Só podem ser indenizadas as benfeitorias de ocupação de boa-fé — nunca a terra nua, o domínio, a posse em si ou a exploração de riquezas naturais.","O STF ainda vai julgar os recursos (embargos) sobre indenização, direito de retenção e prazos na ADC 87 e nas ADIs 7582, 7583 e 7586. Confirme a situação em stf.jus.br antes de qualquer uso formal."]},
-      cidadao:{resumo:"Quem ocupava a área de boa-fé, sem saber que era terra indígena, pode ter direito a ser indenizado pelo que construiu ou plantou (não pela terra em si). O STF tomou uma decisão importante sobre isso no fim de 2025, mas ainda vai julgar recursos que podem mudar as regras de indenização.",
-        quem:"A União, por meio da FUNAI/INCRA, avalia e paga.", doc:[],
-        atencao:["Se você está nessa situação, procure orientação jurídica — é um tema que mudou recentemente e pode variar conforme o caso."]}
+      processo:"Indenizações Legalmente Cabíveis", status:"resumo",
+      tecnico:{resumo:"A Constituição garante a indenização das benfeitorias de boa-fé (art. 231, §6º). O STF admitiu também a indenização da terra nua quando há título válido, com alcance e critérios ainda em disputa nos recursos da ADC 87.", quem:"FUNAI (benfeitorias e pagamento); INCRA (cadastro e reassentamento).", etapas:["Levantamento e avaliação das benfeitorias e cadastro dos ocupantes (IN FUNAI 02/2012) — FUNAI e INCRA", "Análise preliminar por técnico designado (IN 02/2012, art. 12) — Diretoria de Proteção Territorial", "Deliberação sobre a boa-fé e as benfeitorias indenizáveis (art. 3º) — Comissão Permanente de Análise de Benfeitorias", "Publicação da resolução no Diário Oficial da União — FUNAI", "Recurso em 30 dias da publicação, sem efeito suspensivo (art. 18) — Ocupante", "Oferta e pagamento do valor — FUNAI", "Saída em 30 dias do pagamento ou, se nada for devido, da notificação pessoal (art. 22) — Ocupante", "Reassentamento de quem tem perfil de reforma agrária — INCRA", "Pedido de indenização da terra nua, quando houver título válido: exige análise própria e segue regras em disputa no STF — Ocupante e União"], doc:["Documento pessoal", "Prova de quando e como ocupou", "Títulos e matrícula, se houver", "Notas, recibos e fotos das benfeitorias"], atencao:["Retenção: pela decisão do STF, quem tem direito à indenização pode ficar até receber a parte incontroversa. O ponto também está em disputa.", "O voto do relator na ADC 87 prevê 15 dias para responder à oferta, e o silêncio vale como recusa. Confirme a regra em vigor antes de deixar o prazo correr.", "Não confirmado: o texto completo da IN FUNAI 02/2012 não foi lido. Os artigos citados vêm de trechos e de fontes que os reproduzem. Confira a norma antes de uso formal."]},
+      cidadao:{publicos:[{rotulo:"Somos da comunidade", resumo:"Quem ocupou a terra de boa-fé pode ter dinheiro a receber antes de sair.", quem:"A FUNAI. Se tudo parar, o Ministério Público Federal.", etapas:["Quem paga a indenização é o governo, não a comunidade", "Acompanhem com a FUNAI a lista de ocupantes e o andamento dos pagamentos", "Se tudo parar, procurem o Ministério Público Federal"], doc:[], atencao:["O STF ainda vai decidir recursos sobre a indenização. Perguntem à FUNAI qual regra vale hoje."]},
+          {rotulo:"Ocupo ou sou vizinho da área", resumo:"Se você ocupou de boa-fé, sem saber que a terra era indígena, pode receber pelo que construiu e plantou.", quem:"A FUNAI. Para ajuda jurídica, um advogado ou a Defensoria Pública da União.", etapas:["A FUNAI visita e anota o que você construiu e plantou", "Mostre seus documentos, recibos e fotos. Peça cópia do que foi anotado", "Uma comissão decide se você ocupou de boa-fé", "Se não concordar, você tem 30 dias para recorrer depois que a decisão sair no Diário Oficial", "Depois de receber, você tem 30 dias para sair", "Se você é agricultor familiar, pergunte ao INCRA sobre reassentamento"], doc:["Documento pessoal", "Documento da terra, se tiver", "Recibos, notas e fotos do que construiu e plantou"], atencao:["Se você tem documento da terra, procure um advogado ou a Defensoria antes de assinar qualquer coisa. Pode haver direito a mais do que as construções e plantações.", "Se receber uma oferta por escrito, não deixe sem resposta. Pergunte qual é o prazo.", "O STF ainda vai decidir recursos sobre este assunto. As regras podem mudar."]}]}
     }
   };
 
@@ -1461,7 +1431,7 @@
       url:"https://www.gov.br/incra/pt-br/assuntos/noticias/cerimonia-no-planalto-marca-entrega-de-titulos-e-assinatura-de-decretos-para-comunidades-quilombolas", fonte:"Notícia do INCRA"
     },
     indigena:{
-      tecnico:"Em dez/2025 o STF declarou inconstitucional o marco temporal da Lei nº 14.701/2023, mas manteve outros dispositivos da lei (ADC 87 e ADIs 7582, 7583 e 7586). A íntegra saiu em 18/03/2026. Os embargos, que discutem prazos, indenização e retenção, serão julgados de novo no plenário presencial, sem data marcada (situação em dez/2026). Esta orientação descreve o rito do Decreto nº 1.775/1996.",
+      tecnico:"Em dez/2025 o STF declarou inconstitucional o marco temporal da Lei nº 14.701/2023, mas manteve outros dispositivos da lei (ADC 87 e ADIs 7582, 7583 e 7586). A íntegra saiu em 18/03/2026. Os embargos, que discutem prazos, indenização e retenção, serão julgados de novo no plenário presencial, com retomada possível a partir de fevereiro de 2027 (situação em dez/2026). Esta orientação descreve o rito do Decreto nº 1.775/1996.",
       cidadao:"O STF decidiu que o marco temporal é inconstitucional, mas ainda vai julgar recursos sobre prazos e indenizações. Algumas regras podem mudar: acompanhe com a FUNAI, o Ministério Público Federal ou a sua organização.",
       url:"https://conjur.com.br/2026-dez-17/stf-vai-reiniciar-julgamento-sobre-marco-temporal-em-plenario-presencial/", fonte:"Notícia do ConJur"
     }
@@ -1996,8 +1966,11 @@
     roda.classList.remove("sem-transicao");
   }
 
+  var publicoEscolhido = 0; // 0 = comunidade, 1 = ocupante ou vizinho
+
   function textoOrientacao(r, d, aviso){
     var t = ["BÚSSOLA FUNDIÁRIA", r.processo, "Selo: " + STATUS_LABEL[r.status], "", d.resumo];
+    if(d.rotulo) t.splice(2, 0, "Para: " + d.rotulo);
     function lista(titulo, itens, numerar){
       if(!itens || !itens.length) return;
       t.push("", titulo);
@@ -2222,7 +2195,8 @@
     if(state.step === "resultado"){
       cardEl.appendChild(backRow("Situação", function(){ backTo("situacao"); }));
       var r = RESULTADOS[state.resultado];
-      var d = r[state.modo];
+      var publicos = r[state.modo].publicos;
+      var d = publicos ? publicos[Math.min(publicoEscolhido, publicos.length - 1)] : r[state.modo];
 
       var tag = document.createElement("span");
       tag.className = "status-tag";
@@ -2237,6 +2211,22 @@
       var sub = document.createElement("p"); sub.className = "result-sub";
       sub.textContent = state.modo === "tecnico" ? "Orientação em modo técnico" : "Orientação em modo cidadão";
       cardEl.appendChild(sub);
+
+      // Telas com dois públicos: a orientação muda conforme quem está lendo.
+      if(publicos){
+        var seletor = document.createElement("div"); seletor.className = "publicos";
+        seletor.setAttribute("role", "group"); seletor.setAttribute("aria-label", "Quem é você?");
+        publicos.forEach(function(p, k){
+          var b = document.createElement("button"); b.type = "button"; b.className = "publico"; b.textContent = p.rotulo;
+          b.setAttribute("aria-pressed", String(p === d));
+          b.addEventListener("click", function(){
+            publicoEscolhido = k; render();
+            var alvo = cardEl.querySelectorAll(".publico")[k]; if(alvo) alvo.focus({preventScroll:true});
+          });
+          seletor.appendChild(b);
+        });
+        cardEl.appendChild(seletor);
+      }
 
       var body = document.createElement("p"); body.className = "result-body"; body.textContent = d.resumo;
       cardEl.appendChild(body);
@@ -2287,7 +2277,7 @@
             openEtapaDetail(r.processo, i, totalEtapas, parsed.atividade, parsed.responsavel);
           });
           // Sem detalhe cadastrado, a lupa não aparece: ela só repetiria o que já está no cartão.
-          if(buscarDetalheTecnico(parsed.atividade)) card.appendChild(detailBtn);
+          if(state.territorio !== "indigena" && buscarDetalheTecnico(parsed.atividade)) card.appendChild(detailBtn);
 
           etList.appendChild(card);
         });
