@@ -273,122 +273,90 @@
   }
   .restart:hover{opacity:0.92;}
 
+  /* ===== Roda seletora mecânica =====
+     Camadas, de baixo para cima (só transform/opacity animam, para ficar na GPU):
+     .roda-giro (engrenagem + fatias) → .roda-luz (reflexo fixo) → .roda-miolo (engrenagens
+     de contrabalanço) → .roda-fixo (agulha e trava das 12h) → .roda-nomes (contra-rotação). */
   .astro-stage{display:flex; flex-direction:column; align-items:center; gap:16px; padding:4px 0 10px;}
   .astro-question{font-family:var(--font-display); font-size:1.1rem; font-weight:600; text-align:center; max-width:340px; margin:0;}
   .astro-sub{color:var(--muted); font-size:0.85rem; text-align:center; max-width:360px; margin:-8px 0 0;}
-  .astro-wrap{position:relative; width:min(320px, 84%); aspect-ratio:1/1; margin:0 auto;}
-  .astro-wrap.astro-wrap-wide{width:min(420px, 92%);}
-  .astro-svg{width:100%; height:100%; display:block; overflow:visible;}
-  .astro-ring-mech{}
-  .aro-linha{fill:none; stroke:color-mix(in srgb, var(--accent) 60%, var(--line)); stroke-width:1.3;}
-  .aro-linha.fina{stroke-width:.8; opacity:.7;}
-  .aro-marca{stroke:var(--muted); stroke-width:.7; opacity:.75;}
-  .aro-marca.maior{stroke:var(--accent); stroke-width:1.2; opacity:1;}
-  .aro-cardeal{font-family:var(--font-display); font-size:10.5px; font-weight:700; fill:var(--accent);}
-  .aro-grau{font-family:var(--font-body); font-size:6px; font-weight:500; fill:var(--muted);}
-  @container (max-width: 400px){ .aro-grau{display:none;} }
-  .astro-wrap.girando .wedge-fill, .astro-wrap.girando .astro-wedge, .astro-wrap.girando .astro-ic{filter:none !important; transition:none;}
-  .astro-stage .astro-wrap-grande{margin-top:10px;}
-  .astro-cardinal{font-family:var(--font-display); font-size:9px; font-weight:700; fill:var(--muted); opacity:0.75;}
-  .astro-degree{font-family:var(--font-body); font-size:6.5px; font-weight:500; fill:var(--muted); opacity:0.5;}
-  .astro-needle-group{filter:drop-shadow(0 1px 3px rgba(0,0,0,0.4));}
-  .astro-needle-n{fill:var(--accent); filter:drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 70%, transparent));}
-  .astro-needle-s{fill:var(--muted); opacity:0.55;}
-  .astro-pivot-ring{fill:var(--surface); stroke:var(--line); stroke-width:1.5;}
-  .astro-center-pin{fill:var(--bg); stroke:var(--accent); stroke-width:1.5;}
-  .astro-wedge{transition:opacity .3s ease, filter .3s ease;}
-  .astro-wedge .wedge-fill{stroke-width:2; stroke-linejoin:round; stroke-linecap:round; filter:drop-shadow(0 0 5px currentColor); opacity:0.92; transition:filter .3s ease, opacity .3s ease;}
-  .astro-wedge.wedge-dim{opacity:0.4;}
-  .astro-wedge.wedge-active{filter:drop-shadow(0 0 14px currentColor);}
-  .astro-wedge.wedge-active .wedge-fill{filter:drop-shadow(0 0 12px currentColor) brightness(1.25); opacity:1;}
-  .astro-labels{position:absolute; inset:0;}
-  .astro-label{
-    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
-    background:color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter:blur(2px);
-    border:1px solid var(--line); border-radius:10px;
-    padding:6px 7px; font-family:var(--font-body); font-size:0.7rem; font-weight:600; line-height:1.15;
-    text-align:center; cursor:pointer; color:var(--fg);
-    box-shadow:0 1px 2px rgba(0,0,0,0.25);
-    transition:border-color .15s ease, background .15s ease, transform .15s ease, box-shadow .2s ease, color .15s ease;
+  .roda{
+    --encaixe:cubic-bezier(.34,1.56,.64,1); --tempo:720ms;
+    position:relative; width:min(620px, 100%); aspect-ratio:1/1; margin:8px auto 0; container-type:inline-size;
   }
-  .astro-label:hover{border-color:var(--wedge-glow, var(--accent)); background:var(--accent-soft);}
-  .astro-label.chosen{
-    background:color-mix(in srgb, var(--wedge-glow, var(--accent)) 88%, black 12%);
-    color:var(--accent-ink); border-color:var(--wedge-glow, var(--accent));
-    box-shadow:0 0 0 1px var(--wedge-glow, var(--accent)), 0 0 18px color-mix(in srgb, var(--wedge-glow, var(--accent)) 55%, transparent);
-    animation:astroPulse .5s ease;
-  }
-  @keyframes astroPulse{0%{transform:translate(-50%,-50%) scale(1);} 45%{transform:translate(-50%,-50%) scale(1.22);} 100%{transform:translate(-50%,-50%) scale(1);}}
+  .roda.tres{width:min(500px, 100%);}
+  .roda > svg, .roda-nomes{position:absolute; inset:0; width:100%; height:100%; overflow:visible; display:block;}
+  .roda-giro, .roda-nomes, .roda-miolo, .roda-nome{will-change:transform; transition:transform var(--tempo) var(--encaixe);}
+  .roda.sem-transicao .roda-giro, .roda.sem-transicao .roda-nomes, .roda.sem-transicao .roda-miolo, .roda.sem-transicao .roda-nome{transition:none;}
+  .roda-luz, .roda-fixo, .roda-miolo, .roda-nomes{pointer-events:none;}
 
-  .astro-label.rich{
-    padding:14px 12px; display:flex; flex-direction:column;
-    align-items:center; gap:4px; text-align:center;
-  }
-  .astro-label.rich .astro-ic{font-size:1.5rem; line-height:1; margin-bottom:2px;}
-  .astro-label.rich strong{font-size:0.85rem; font-weight:700;}
-  .astro-label.rich .astro-desc{font-size:0.67rem; font-weight:500; color:var(--muted); line-height:1.3;}
-  .astro-label.rich.chosen .astro-desc{color:var(--accent-ink); opacity:0.85;}
-  .astro-label.rich.compact{padding:9px 7px; gap:2px;}
-  .astro-label.rich.compact .astro-ic{font-size:1.2rem; margin-bottom:0;}
-  .astro-label.rich.compact strong{font-size:0.7rem; line-height:1.2;}
+  /* engrenagem externa: um setor de dentes por fatia, para acender o progresso */
+  .roda-dentes{fill:url(#rodaMetal); transition:opacity .35s ease;}
+  .roda-dentes-acesos{fill:url(#rodaMetalAceso); opacity:0; transition:opacity .45s ease;}
+  .roda-setor.aceso .roda-dentes-acesos{opacity:1;}
+  .roda-marcas{stroke:var(--accent); stroke-width:.7; opacity:.45; transition:opacity .35s ease;}
+  .roda-setor.aceso .roda-marcas{opacity:1;}
+  .roda-filete{fill:none; stroke:color-mix(in srgb, var(--accent) 45%, #0B130F); stroke-width:.8;}
 
-  /* Rodas muito cheias (10–11 opções, ex.: UC Federal/Estadual): ícone e texto menores,
-     para que o box encolha em altura também — não só em largura — e não invada o
-     espaço do rótulo vizinho, que já fica bem próximo quando há tantas opções. */
-  .astro-label.rich.compact.tight{padding:6px 5px; gap:1px;}
-  .astro-label.rich.compact.tight .astro-ic{font-size:1rem; margin-bottom:0;}
-  .astro-label.rich.compact.tight strong{font-size:0.62rem; line-height:1.08;}
+  /* fatias */
+  .roda-fatia{cursor:pointer; transition:opacity .25s ease;}
+  .roda-fatia path{fill:color-mix(in srgb, var(--cor) 17%, transparent); stroke:color-mix(in srgb, var(--cor) 72%, transparent); stroke-width:1.1; transition:fill .25s ease, stroke .25s ease;}
+  .roda.com-foco .roda-fatia{opacity:.5;}
+  .roda.com-foco .roda-fatia.foco{opacity:1;}
+  .roda-fatia.foco path{fill:color-mix(in srgb, var(--cor) 34%, transparent); stroke:color-mix(in srgb, var(--cor) 78%, #fff); stroke-width:1.7; filter:drop-shadow(0 0 5px color-mix(in srgb, var(--cor) 60%, transparent));}
 
-  /* Fatias "integradas": sem card flutuante por cima da bússola — o ícone/título/subtítulo
-     ficam diretamente sobre o setor colorido do SVG, sem retângulo, borda ou sombra própria. */
-  .astro-label.rich.flat{
-    background:none; border:none; box-shadow:none; backdrop-filter:none; padding:10px 8px;
-  }
-  .astro-label.rich.flat .astro-ic{filter:drop-shadow(0 0 7px var(--wedge-glow, var(--accent)));}
-  .astro-label.rich.flat:hover{background:none; border-color:transparent; transform:translate(-50%,-50%) scale(1.035);}
-  .astro-label.rich.flat.chosen{
-    background:none; border-color:transparent; box-shadow:none; color:var(--fg); animation:astroPulse .5s ease;
-  }
-  .astro-label.rich.flat.chosen strong{
-    color:var(--wedge-glow, var(--accent));
-    text-shadow:0 0 16px color-mix(in srgb, var(--wedge-glow, var(--accent)) 65%, transparent);
-  }
-  .astro-label.rich.flat.chosen .astro-desc{color:var(--fg); opacity:0.8;}
+  /* miolo, agulha e trava */
+  .roda-aro-miolo{fill:url(#rodaMetal);}
+  .roda-nucleo{fill:#0A110D;}
+  .roda > svg.roda-miolo{inset:auto; overflow:visible; opacity:.18; color:var(--accent);}
+  .roda-agulha-n{fill:var(--accent);}
+  .roda-agulha-n2{fill:color-mix(in srgb, var(--accent) 62%, #000);}
+  .roda-agulha-s{fill:#A9B6AE;}
+  .roda-agulha-s2{fill:#6E7B73;}
+  .roda-pino{fill:#0A110D; stroke:var(--accent); stroke-width:1.6;}
+  .roda-trava{fill:color-mix(in srgb, var(--accent) 45%, #E9EFEA); stroke:#0A110D; stroke-width:1; transform-origin:150px 0;}
+  .roda-agulha{transform-origin:150px 150px;}
+  .roda.travou .roda-trava{animation:rodaTrava .34s ease-out;}
+  .roda.travou .roda-agulha{animation:rodaAgulha .34s ease-out;}
+  @keyframes rodaTrava{0%{transform:translateY(-4px);} 45%{transform:translateY(2.5px); fill:#fff;} 100%{transform:none;}}
+  @keyframes rodaAgulha{0%{transform:rotate(0);} 30%{transform:rotate(2.4deg) scale(1.05);} 65%{transform:rotate(-1.3deg);} 100%{transform:none;}}
 
-  /* Texto das fatias acompanha o tamanho real do disco: em telas estreitas a fonte encolhe
-     e a descrição some, para que ícone + título caibam dentro do setor colorido. */
-  .astro-wrap{container-type:inline-size;}
-  .astro-label.rich.flat{padding:2px 4px; gap:2px;}
-  .astro-label.rich.flat .astro-ic{font-size:clamp(1rem, 6.2cqw, 1.5rem); margin-bottom:0;}
-  .astro-label.rich.flat strong{font-size:clamp(0.68rem, 3.6cqw, 0.85rem); line-height:1.15;}
-  .astro-label.rich.flat .astro-desc{font-size:clamp(0.6rem, 2.7cqw, 0.67rem); line-height:1.25;}
-  @container (max-width: 380px){
-    .astro-label.rich.flat .astro-desc{display:none;}
+  /* nomes: o conjunto gira com a roda e cada bloco gira ao contrário, ficando sempre de pé */
+  .roda-nome{
+    position:absolute; padding:0; border:0; background:none; color:var(--fg); cursor:pointer; pointer-events:auto;
+    display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; font-family:var(--font-body);
   }
+  .roda-nome > *{transition:opacity .25s ease;}
+  .roda-nome svg{width:clamp(20px, 4.2cqw, 25px); height:auto; color:var(--cor);}
+  .roda-nome strong{font-size:0.8rem; font-weight:700; line-height:1.2;}
+  .roda.apertada .roda-nome strong{font-size:0.74rem;}
+  .roda.tres .roda-nome strong{font-size:clamp(0.68rem, 3.6cqw, 0.88rem); line-height:1.15;}
+  .roda-nome .desc{font-size:0.67rem; font-weight:500; color:var(--muted); line-height:1.25;}
+  @container (max-width: 380px){ .roda-nome .desc{display:none;} }
+  .roda.com-foco .roda-nome > *{opacity:.62;}
+  .roda.com-foco .roda-nome.foco > *{opacity:1;}
+  .roda-nome:focus-visible{outline:2px solid var(--cor); outline-offset:5px; border-radius:6px;}
+
+  .icone{width:1em; height:1em; flex:none;}
+  .option .icon .icone{width:20px; height:20px; color:var(--accent);}
 
   .situ-layout{display:grid; grid-template-columns:minmax(0,1fr); gap:24px; align-items:start;}
-  .astro-wrap.astro-wrap-grande{width:min(620px, 100%); animation:flutuar 6s ease-in-out infinite; transition:scale .6s ease;}
-  .astro-wrap.astro-wrap-grande.girando{scale:1.018;}
-  .astro-wrap-grande::before{
-    content:""; position:absolute; left:14%; right:14%; bottom:-16px; height:26px; border-radius:50%;
-    background:radial-gradient(closest-side, rgba(0,0,0,.55), transparent); animation:sombraFlutuar 6s ease-in-out infinite;
+  /* rodapé ligado à roda */
+  .situ-fases .fase{
+    display:inline-flex; align-items:center; gap:8px; min-height:32px; padding:2px 6px 2px 0; border:0; background:none;
+    color:var(--fg); font:inherit; text-align:left; cursor:pointer; transition:color .2s ease;
   }
-  .agulha-flutua{position:absolute; inset:0; pointer-events:none; animation:agulhaViva 4.6s ease-in-out infinite;}
-  .agulha{width:100%; height:100%; display:block; overflow:visible; will-change:transform;}
-  @keyframes flutuar{0%,100%{translate:0 0;} 50%{translate:0 -5px;}}
-  @keyframes sombraFlutuar{0%,100%{opacity:1; scale:1;} 50%{opacity:.65; scale:.94;}}
-  @keyframes agulhaViva{0%,100%{rotate:-2.2deg;} 38%{rotate:1.9deg;} 64%{rotate:-.8deg;} 82%{rotate:1.2deg;}}
+  .situ-fases .fase svg{flex:none; color:var(--accent); transition:transform .2s ease;}
+  .situ-fases .fase:hover, .situ-fases .fase[aria-current="step"]{color:var(--accent);}
+  .situ-fases .fase:hover svg, .situ-fases .fase[aria-current="step"] svg{transform:translateX(2px);}
+  .situ-fases .fase:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px;}
+  .option.indicada{border-color:var(--accent); background:var(--accent-soft);}
+  @media (min-width:701px){ .situ-layout .situ-fases{flex-direction:row; flex-wrap:wrap; gap:4px 14px;} }
   @media (prefers-reduced-motion:reduce){
-    .astro-wrap.astro-wrap-grande, .astro-wrap-grande::before, .agulha-flutua{animation:none; transition:none;}
+    .roda{--tempo:0ms;}
+    .roda.travou .roda-trava, .roda.travou .roda-agulha{animation:none;}
   }
-  .astro-wrap.astro-wrap-grande.tres{width:min(500px, 100%);}
-  .astro-label.rich.flat.na-fatia{padding:0; gap:3px;}
-  .astro-label.rich.flat.na-fatia .astro-ic{font-size:1.35rem;}
-  .astro-label.rich.flat.na-fatia strong{font-size:0.8rem; line-height:1.2;}
-  .astro-label.rich.flat.na-fatia.apertada strong{font-size:0.74rem;}
-  @media (min-width:701px){
-    .situ-layout .situ-fases{flex-direction:row; flex-wrap:wrap; gap:8px 18px;}
-  }
+
   .situ-aside{
     background:rgba(255,255,255,0.03); border:1px solid var(--line); border-radius:14px;
     padding:20px; font-size:0.85rem;
@@ -401,22 +369,7 @@
   }
   .situ-fases{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px;}
   .situ-fases li{display:flex; align-items:center; gap:8px; font-size:0.85rem; color:var(--fg);}
-  .situ-fases li svg{flex:none; color:var(--accent);}
 
-  .astro-footer{display:flex; flex-direction:column; align-items:center; gap:12px; margin-top:4px;}
-  .astro-count{
-    font-size:0.76rem; font-weight:600; color:var(--muted); background:rgba(255,255,255,0.04);
-    border:1px solid var(--line); border-radius:999px; padding:6px 14px;
-  }
-  .astro-confirm{
-    display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:var(--accent-ink);
-    border:none; border-radius:999px; padding:13px 28px; font-family:var(--font-body); font-weight:700;
-    font-size:0.95rem; cursor:pointer; transition:opacity .15s ease, transform .15s ease, box-shadow .2s ease;
-    box-shadow:0 0 22px color-mix(in srgb, var(--accent) 35%, transparent);
-  }
-  .astro-confirm:hover:not(:disabled){transform:translateY(-1px);}
-  .astro-confirm:disabled{opacity:0.35; cursor:not-allowed; box-shadow:none;}
-  .astro-help{font-size:0.78rem; color:var(--muted); margin:0; text-align:center;}
 
   /* Temas por domínio — a cor de destaque (e o fundo decorativo) mudam conforme o tipo de
      território escolhido, para dar identidade visual distinta a cada trilha. */
@@ -728,10 +681,53 @@
     lacuna: "Lacuna normativa"
   };
 
+  // Ícones lineares Lucide (licença ISC, lucide.dev), na cor do território via currentColor.
+  var ICONES = {
+    "badge-check": '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /><path d="m16 9-5.5 5.5L8 12" />',
+    "book-text": '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /><path d="M8 11h8" /><path d="M8 7h6" />',
+    "building-2": '<path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" />',
+    "construction": '<rect x="2" y="6" width="20" height="8" rx="1" /><path d="M17 14v7" /><path d="M7 14v7" /><path d="M17 3v3" /><path d="M7 3v3" /><path d="M10 14 2.3 6.3" /><path d="m14 6 7.7 7.7" /><path d="m8 6 8 8" />',
+    "door-open": '<path d="M10 21H2" /><path d="M10 3H7a2 2 0 0 0-2 2v16" /><path d="M14 12h.01" /><path d="M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z" /><path d="M22 21h-3" />',
+    "file-pen-line": '<path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" /><path d="M14.487 7.858A1 1 0 0 1 14 7V2" /><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" /><path d="M8 18h1" />',
+    "file-search": '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><circle cx="11.5" cy="14.5" r="2.5" /><path d="M13.3 16.3 15 18" />',
+    "file-text": '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" />',
+    "flag": '<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" />',
+    "gift": '<path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" />',
+    "hand-coins": '<path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" /><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" /><path d="m2 16 6 6" /><circle cx="16" cy="9" r="2.9" /><circle cx="6" cy="5" r="3" />',
+    "handshake": '<path d="m11 17 2 2a1 1 0 1 0 3-3" /><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /><path d="m21 3 1 11h-2" /><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /><path d="M3 4h8" />',
+    "hourglass": '<path d="M5 22h14" /><path d="M5 2h14" /><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" />',
+    "house": '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />',
+    "landmark": '<path d="M10 18v-7" /><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /><path d="M14 18v-7" /><path d="M18 18v-7" /><path d="M3 22h18" /><path d="M6 18v-7" />',
+    "leaf": '<path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20" /><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13" />',
+    "link": '<path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /><path d="m9 15 6-6" />',
+    "mail": '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" />',
+    "map": '<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /><path d="M15 5.764v15" /><path d="M9 3.236v15" />',
+    "map-pin": '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" />',
+    "map-pinned": '<path d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0" /><path d="M4.474 15h-.197a1 1 0 0 0-.969.753l-1.097 4.35a1.5 1.5 0 0 0 1.444 1.898L20.344 22a1.5 1.5 0 0 0 1.446-1.897l-1.098-4.35a1 1 0 0 0-.969-.753h-.197" /><circle cx="12" cy="8" r="2" />',
+    "megaphone": '<path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" /><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /><path d="M8 6v8" />',
+    "microscope": '<path d="M6 18h8" /><path d="M3 22h18" /><path d="M14 22a7 7 0 1 0 0-14h-1" /><path d="M9 14h2" /><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" />',
+    "mountain": '<path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" />',
+    "ruler": '<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /><path d="m14.5 12.5 2-2" /><path d="m11.5 9.5 2-2" /><path d="m8.5 6.5 2-2" /><path d="m17.5 15.5 2-2" />',
+    "satellite": '<path d="m13.5 6.5-3.148-3.148a1.205 1.205 0 0 0-1.704 0L6.352 5.648a1.205 1.205 0 0 0 0 1.704L9.5 10.5" /><path d="M16.5 7.5 19 5" /><path d="m17.5 10.5 3.148 3.148a1.205 1.205 0 0 1 0 1.704l-2.296 2.296a1.205 1.205 0 0 1-1.704 0L13.5 14.5" /><path d="M9 21a6 6 0 0 0-6-6" /><path d="M9.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l4.296-4.296a1.205 1.205 0 0 0 0-1.704l-2.296-2.296a1.205 1.205 0 0 0-1.704 0z" />',
+    "scale": '<path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" />',
+    "scissors": '<circle cx="6" cy="6" r="3" /><path d="M8.12 8.12 12 12" /><path d="M20 4 8.12 15.88" /><circle cx="6" cy="18" r="3" /><path d="M14.8 14.8 20 20" />',
+    "scroll-text": '<path d="M15 12h-5" /><path d="M15 8h-5" /><path d="M19 17V5a2 2 0 0 0-2-2H4" /><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" />',
+    "search": '<path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" />',
+    "shuffle": '<path d="m18 14 4 4-4 4" /><path d="m18 2 4 4-4 4" /><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" />',
+    "signpost": '<path d="M12 13v8" /><path d="M12 3v3" /><path d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z" />',
+    "sprout": '<path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /><path d="M5 21h14" />',
+    "stamp": '<path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13" /><path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z" /><path d="M5 22h14" />',
+    "trees": '<path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0" /><path d="M7 16v6" /><path d="M13 19v3" /><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5" />',
+    "user-x": '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><line x1="17" x2="22" y1="8" y2="13" /><line x1="22" x2="17" y1="8" y2="13" />'
+  };
+  function icone(nome){
+    return '<svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONES[nome] || "") + "</svg>";
+  }
+
   var TERRITORIOS = [
-    {id:"uc", icon:"🌳", nome:"Unidade de Conservação", desc:"Parque, reserva, área de proteção ambiental"},
-    {id:"quilombola", icon:"🏘️", nome:"Território Quilombola", desc:"Terra de comunidade remanescente de quilombo"},
-    {id:"indigena", icon:"🌿", nome:"Terra Indígena", desc:"Terra tradicionalmente ocupada por povo indígena"}
+    {id:"uc", icon:"trees", nome:"Unidade de Conservação", desc:"Parque, reserva, área de proteção ambiental"},
+    {id:"quilombola", icon:"house", nome:"Território Quilombola", desc:"Terra de comunidade remanescente de quilombo"},
+    {id:"indigena", icon:"leaf", nome:"Terra Indígena", desc:"Terra tradicionalmente ocupada por povo indígena"}
   ];
 
   var DOMAIN_INFO = {
@@ -873,70 +869,70 @@
   };
 
   var ESFERAS = [
-    {id:"federal", nome:"Federal", desc:"ICMBio / Governo Federal", icon:"🎖️"},
-    {id:"estadual", nome:"Estadual", desc:"Órgãos estaduais / Secretarias", icon:"🗺️"},
-    {id:"municipal", nome:"Municipal", desc:"Prefeituras / Órgão local", icon:"🏛️"}
+    {id:"federal", nome:"Federal", desc:"ICMBio / Governo Federal", icon:"landmark"},
+    {id:"estadual", nome:"Estadual", desc:"Órgãos estaduais / Secretarias", icon:"map"},
+    {id:"municipal", nome:"Municipal", desc:"Prefeituras / Órgão local", icon:"building-2"}
   ];
 
   var SITUACOES = {
     "uc|federal": [
-      {id:"uc-fed-estudo", icon:"🔍", curto:"Diagnóstico inicial", curtoTecnico:"Estudo Fundiário", pergunta:"Estou começando do zero e preciso entender a situação fundiária de toda a unidade", resultado:"estudo-fundiario-federal"},
-      {id:"uc-fed-localizacao", icon:"📍", curto:"Onde fica meu imóvel", curtoTecnico:"Declaração de Localização", pergunta:"Preciso saber se meu imóvel está dentro dos limites da unidade", resultado:"declaracao-localizacao-federal"},
-      {id:"uc-fed-retificacao", icon:"📝", curto:"Corrigir a matrícula", curtoTecnico:"Retificação de Matrícula", pergunta:"Minha matrícula está com informações erradas ou desatualizadas em relação à área real", resultado:"retificacao-federal"},
-      {id:"uc-fed-desmembramento", icon:"✂️", curto:"Dividir o imóvel", curtoTecnico:"Desmembramento Rural", pergunta:"Preciso dividir meu imóvel porque só parte dele está dentro da unidade", resultado:"desmembramento-federal"},
-      {id:"uc-fed-arrecadacao", icon:"🏞️", curto:"Terra pública sem dono", curtoTecnico:"Arrecadação de Terras da União", pergunta:"A área é pública, da União, sem registro em nome de ninguém", resultado:"arrecadacao-uniao"},
-      {id:"uc-fed-indenizacao", icon:"⚖️", curto:"Indenização / desapropriação", curtoTecnico:"Indenização / Desapropriação Amigável", pergunta:"Sou proprietário ou ocupante e não há acordo possível para desocupar a área", resultado:"indenizacao-federal"},
-      {id:"uc-fed-doacao", icon:"🎁", curto:"Doar uma área", curtoTecnico:"Recebimento por Doação", pergunta:"Quero doar uma área para cumprir uma compensação ambiental", resultado:"doacao-federal"},
-      {id:"uc-fed-unificacao", icon:"🔗", curto:"Juntar matrículas", curtoTecnico:"Unificação de Matrículas", pergunta:"A União já é dona de vários terrenos vizinhos e quer juntar tudo numa matrícula só", resultado:"unificacao-federal"},
-      {id:"uc-fed-prelim-levant", icon:"📐", curto:"Levantamento topográfico", curtoTecnico:"Levantamento Topográfico Cadastral", pergunta:"Preciso medir e levantar com precisão os limites do meu imóvel antes de qualquer processo", resultado:"preliminar-levantamento"},
-      {id:"uc-fed-prelim-geo", icon:"🛰️", curto:"Georreferenciamento (SIGEF)", curtoTecnico:"Georreferenciamento (SIGEF)", pergunta:"Preciso certificar meu imóvel no INCRA/SIGEF", resultado:"preliminar-georreferenciamento"},
-      {id:"uc-fed-prelim-car", icon:"🌱", curto:"Cadastro Ambiental Rural", curtoTecnico:"Cadastro Ambiental Rural (CAR)", pergunta:"Preciso fazer ou atualizar o Cadastro Ambiental Rural (CAR) do meu imóvel", resultado:"preliminar-car"}
+      {id:"uc-fed-estudo", icon:"search", curto:"Diagnóstico inicial", curtoTecnico:"Estudo Fundiário", pergunta:"Estou começando do zero e preciso entender a situação fundiária de toda a unidade", resultado:"estudo-fundiario-federal"},
+      {id:"uc-fed-localizacao", icon:"map-pin", curto:"Onde fica meu imóvel", curtoTecnico:"Declaração de Localização", pergunta:"Preciso saber se meu imóvel está dentro dos limites da unidade", resultado:"declaracao-localizacao-federal"},
+      {id:"uc-fed-retificacao", icon:"file-pen-line", curto:"Corrigir a matrícula", curtoTecnico:"Retificação de Matrícula", pergunta:"Minha matrícula está com informações erradas ou desatualizadas em relação à área real", resultado:"retificacao-federal"},
+      {id:"uc-fed-desmembramento", icon:"scissors", curto:"Dividir o imóvel", curtoTecnico:"Desmembramento Rural", pergunta:"Preciso dividir meu imóvel porque só parte dele está dentro da unidade", resultado:"desmembramento-federal"},
+      {id:"uc-fed-arrecadacao", icon:"mountain", curto:"Terra pública sem dono", curtoTecnico:"Arrecadação de Terras da União", pergunta:"A área é pública, da União, sem registro em nome de ninguém", resultado:"arrecadacao-uniao"},
+      {id:"uc-fed-indenizacao", icon:"scale", curto:"Indenização / desapropriação", curtoTecnico:"Indenização / Desapropriação Amigável", pergunta:"Sou proprietário ou ocupante e não há acordo possível para desocupar a área", resultado:"indenizacao-federal"},
+      {id:"uc-fed-doacao", icon:"gift", curto:"Doar uma área", curtoTecnico:"Recebimento por Doação", pergunta:"Quero doar uma área para cumprir uma compensação ambiental", resultado:"doacao-federal"},
+      {id:"uc-fed-unificacao", icon:"link", curto:"Juntar matrículas", curtoTecnico:"Unificação de Matrículas", pergunta:"A União já é dona de vários terrenos vizinhos e quer juntar tudo numa matrícula só", resultado:"unificacao-federal"},
+      {id:"uc-fed-prelim-levant", icon:"ruler", curto:"Levantamento topográfico", curtoTecnico:"Levantamento Topográfico Cadastral", pergunta:"Preciso medir e levantar com precisão os limites do meu imóvel antes de qualquer processo", resultado:"preliminar-levantamento"},
+      {id:"uc-fed-prelim-geo", icon:"satellite", curto:"Georreferenciamento (SIGEF)", curtoTecnico:"Georreferenciamento (SIGEF)", pergunta:"Preciso certificar meu imóvel no INCRA/SIGEF", resultado:"preliminar-georreferenciamento"},
+      {id:"uc-fed-prelim-car", icon:"sprout", curto:"Cadastro Ambiental Rural", curtoTecnico:"Cadastro Ambiental Rural (CAR)", pergunta:"Preciso fazer ou atualizar o Cadastro Ambiental Rural (CAR) do meu imóvel", resultado:"preliminar-car"}
     ],
     "uc|estadual": [
-      {id:"uc-est-estudo", icon:"🔍", curto:"Diagnóstico inicial", curtoTecnico:"Estudo Fundiário", pergunta:"Estou começando do zero e preciso entender a situação fundiária de toda a unidade", resultado:"estudo-fundiario-estadual"},
-      {id:"uc-est-localizacao", icon:"📍", curto:"Onde fica meu imóvel", curtoTecnico:"Declaração de Localização", pergunta:"Preciso saber se meu imóvel está dentro dos limites da unidade", resultado:"declaracao-localizacao-estadual"},
-      {id:"uc-est-retificacao", icon:"📝", curto:"Corrigir a matrícula", curtoTecnico:"Retificação de Matrícula", pergunta:"Minha matrícula está com informações erradas ou desatualizadas em relação à área real", resultado:"retificacao-estadual"},
-      {id:"uc-est-desmembramento", icon:"✂️", curto:"Dividir o imóvel", curtoTecnico:"Desmembramento Rural", pergunta:"Preciso dividir meu imóvel porque só parte dele está dentro da unidade", resultado:"desmembramento-estadual"},
-      {id:"uc-est-devoluta", icon:"🏞️", curto:"Terra devoluta", curtoTecnico:"Arrecadação de Terras Devolutas", pergunta:"A área é pública e nunca foi registrada no nome de ninguém (terra devoluta)", resultado:"arrecadacao-devolutas"},
-      {id:"uc-est-doacao", icon:"🎁", curto:"Doar por compensação", curtoTecnico:"Doação por Compensação Ambiental", pergunta:"Preciso cumprir uma compensação ambiental e quero doar uma área ao estado", resultado:"doacao-estadual"},
-      {id:"uc-est-desapropriacao", icon:"⚖️", curto:"Desapropriação", curtoTecnico:"Desapropriação", pergunta:"Não há acordo possível, é preciso desapropriar", resultado:"desapropriacao-estadual"},
-      {id:"uc-est-unificacao", icon:"🔗", curto:"Juntar matrículas", curtoTecnico:"Unificação de Matrículas", pergunta:"O estado já é dono de vários terrenos vizinhos e quer juntar tudo numa matrícula só", resultado:"unificacao-estadual"},
-      {id:"uc-est-prelim-levant", icon:"📐", curto:"Levantamento topográfico", curtoTecnico:"Levantamento Topográfico Cadastral", pergunta:"Preciso medir e levantar com precisão os limites do meu imóvel antes de qualquer processo", resultado:"preliminar-levantamento"},
-      {id:"uc-est-prelim-geo", icon:"🛰️", curto:"Georreferenciamento (SIGEF)", curtoTecnico:"Georreferenciamento (SIGEF)", pergunta:"Preciso certificar meu imóvel no INCRA/SIGEF", resultado:"preliminar-georreferenciamento"},
-      {id:"uc-est-prelim-car", icon:"🌱", curto:"Cadastro Ambiental Rural", curtoTecnico:"Cadastro Ambiental Rural (CAR)", pergunta:"Preciso fazer ou atualizar o Cadastro Ambiental Rural (CAR) do meu imóvel", resultado:"preliminar-car"}
+      {id:"uc-est-estudo", icon:"search", curto:"Diagnóstico inicial", curtoTecnico:"Estudo Fundiário", pergunta:"Estou começando do zero e preciso entender a situação fundiária de toda a unidade", resultado:"estudo-fundiario-estadual"},
+      {id:"uc-est-localizacao", icon:"map-pin", curto:"Onde fica meu imóvel", curtoTecnico:"Declaração de Localização", pergunta:"Preciso saber se meu imóvel está dentro dos limites da unidade", resultado:"declaracao-localizacao-estadual"},
+      {id:"uc-est-retificacao", icon:"file-pen-line", curto:"Corrigir a matrícula", curtoTecnico:"Retificação de Matrícula", pergunta:"Minha matrícula está com informações erradas ou desatualizadas em relação à área real", resultado:"retificacao-estadual"},
+      {id:"uc-est-desmembramento", icon:"scissors", curto:"Dividir o imóvel", curtoTecnico:"Desmembramento Rural", pergunta:"Preciso dividir meu imóvel porque só parte dele está dentro da unidade", resultado:"desmembramento-estadual"},
+      {id:"uc-est-devoluta", icon:"mountain", curto:"Terra devoluta", curtoTecnico:"Arrecadação de Terras Devolutas", pergunta:"A área é pública e nunca foi registrada no nome de ninguém (terra devoluta)", resultado:"arrecadacao-devolutas"},
+      {id:"uc-est-doacao", icon:"gift", curto:"Doar por compensação", curtoTecnico:"Doação por Compensação Ambiental", pergunta:"Preciso cumprir uma compensação ambiental e quero doar uma área ao estado", resultado:"doacao-estadual"},
+      {id:"uc-est-desapropriacao", icon:"scale", curto:"Desapropriação", curtoTecnico:"Desapropriação", pergunta:"Não há acordo possível, é preciso desapropriar", resultado:"desapropriacao-estadual"},
+      {id:"uc-est-unificacao", icon:"link", curto:"Juntar matrículas", curtoTecnico:"Unificação de Matrículas", pergunta:"O estado já é dono de vários terrenos vizinhos e quer juntar tudo numa matrícula só", resultado:"unificacao-estadual"},
+      {id:"uc-est-prelim-levant", icon:"ruler", curto:"Levantamento topográfico", curtoTecnico:"Levantamento Topográfico Cadastral", pergunta:"Preciso medir e levantar com precisão os limites do meu imóvel antes de qualquer processo", resultado:"preliminar-levantamento"},
+      {id:"uc-est-prelim-geo", icon:"satellite", curto:"Georreferenciamento (SIGEF)", curtoTecnico:"Georreferenciamento (SIGEF)", pergunta:"Preciso certificar meu imóvel no INCRA/SIGEF", resultado:"preliminar-georreferenciamento"},
+      {id:"uc-est-prelim-car", icon:"sprout", curto:"Cadastro Ambiental Rural", curtoTecnico:"Cadastro Ambiental Rural (CAR)", pergunta:"Preciso fazer ou atualizar o Cadastro Ambiental Rural (CAR) do meu imóvel", resultado:"preliminar-car"}
     ],
     "uc|municipal": [
-      {id:"uc-mun-propria", icon:"🏛️", curto:"Área já é do município", curtoTecnico:"Área de Domínio Municipal", pergunta:"A área já pertence ao próprio município", resultado:"municipal-area-propria"},
-      {id:"uc-mun-particulares", icon:"🏠", curto:"Tem dono particular", curtoTecnico:"Propriedades Particulares na UC", pergunta:"Existem propriedades particulares com título dentro da unidade", resultado:"municipal-propriedades-particulares"},
-      {id:"uc-mun-posse", icon:"🚧", curto:"Posse sem título", curtoTecnico:"Ocupações e Posses sem Título", pergunta:"Tem gente morando na área sem título de propriedade", resultado:"municipal-posse-sem-titulo"},
-      {id:"uc-mun-matricula", icon:"📄", curto:"Problema de matrícula", curtoTecnico:"Sobreposição / Ausência de Registro", pergunta:"Existem problemas de matrícula, sobreposição ou ausência de registro", resultado:"municipal-matricula"},
-      {id:"uc-mun-outraesfera", icon:"🔀", curto:"Terra de outro ente", curtoTecnico:"Terras de Outra Esfera na UC", pergunta:"Tem terra estadual ou federal dentro da unidade municipal", resultado:"municipal-terra-outraesfera"},
-      {id:"uc-mun-apoio", icon:"🤝", curto:"Falta estrutura técnica", curtoTecnico:"Cooperação com Órgãos Estaduais/Federais", pergunta:"O município não tem estrutura técnica própria e precisa de apoio de outro órgão", resultado:"municipal-apoio-outros-orgaos"},
-      {id:"uc-mun-prelim-levant", icon:"📐", curto:"Levantamento topográfico", curtoTecnico:"Levantamento Topográfico Cadastral", pergunta:"Preciso medir e levantar com precisão os limites do meu imóvel antes de qualquer processo", resultado:"preliminar-levantamento"},
-      {id:"uc-mun-prelim-geo", icon:"🛰️", curto:"Georreferenciamento (SIGEF)", curtoTecnico:"Georreferenciamento (SIGEF)", pergunta:"Preciso certificar meu imóvel no INCRA/SIGEF", resultado:"preliminar-georreferenciamento"},
-      {id:"uc-mun-prelim-car", icon:"🌱", curto:"Cadastro Ambiental Rural", curtoTecnico:"Cadastro Ambiental Rural (CAR)", pergunta:"Preciso fazer ou atualizar o Cadastro Ambiental Rural (CAR) do meu imóvel", resultado:"preliminar-car"}
+      {id:"uc-mun-propria", icon:"building-2", curto:"Área já é do município", curtoTecnico:"Área de Domínio Municipal", pergunta:"A área já pertence ao próprio município", resultado:"municipal-area-propria"},
+      {id:"uc-mun-particulares", icon:"house", curto:"Tem dono particular", curtoTecnico:"Propriedades Particulares na UC", pergunta:"Existem propriedades particulares com título dentro da unidade", resultado:"municipal-propriedades-particulares"},
+      {id:"uc-mun-posse", icon:"construction", curto:"Posse sem título", curtoTecnico:"Ocupações e Posses sem Título", pergunta:"Tem gente morando na área sem título de propriedade", resultado:"municipal-posse-sem-titulo"},
+      {id:"uc-mun-matricula", icon:"file-text", curto:"Problema de matrícula", curtoTecnico:"Sobreposição / Ausência de Registro", pergunta:"Existem problemas de matrícula, sobreposição ou ausência de registro", resultado:"municipal-matricula"},
+      {id:"uc-mun-outraesfera", icon:"shuffle", curto:"Terra de outro ente", curtoTecnico:"Terras de Outra Esfera na UC", pergunta:"Tem terra estadual ou federal dentro da unidade municipal", resultado:"municipal-terra-outraesfera"},
+      {id:"uc-mun-apoio", icon:"handshake", curto:"Falta estrutura técnica", curtoTecnico:"Cooperação com Órgãos Estaduais/Federais", pergunta:"O município não tem estrutura técnica própria e precisa de apoio de outro órgão", resultado:"municipal-apoio-outros-orgaos"},
+      {id:"uc-mun-prelim-levant", icon:"ruler", curto:"Levantamento topográfico", curtoTecnico:"Levantamento Topográfico Cadastral", pergunta:"Preciso medir e levantar com precisão os limites do meu imóvel antes de qualquer processo", resultado:"preliminar-levantamento"},
+      {id:"uc-mun-prelim-geo", icon:"satellite", curto:"Georreferenciamento (SIGEF)", curtoTecnico:"Georreferenciamento (SIGEF)", pergunta:"Preciso certificar meu imóvel no INCRA/SIGEF", resultado:"preliminar-georreferenciamento"},
+      {id:"uc-mun-prelim-car", icon:"sprout", curto:"Cadastro Ambiental Rural", curtoTecnico:"Cadastro Ambiental Rural (CAR)", pergunta:"Preciso fazer ou atualizar o Cadastro Ambiental Rural (CAR) do meu imóvel", resultado:"preliminar-car"}
     ],
     "quilombola": [
-      {id:"ql-autodef", icon:"📜", curto:"Ainda sem autodefinição", curtoTecnico:"Autodefinição e Certidão (FCP)", pergunta:"A comunidade ainda não tem certidão de autodefinição", resultado:"quilombola-autodefinicao"},
-      {id:"ql-onde-abrir", icon:"🚪", curto:"Onde abrir o processo", curtoTecnico:"Abertura do Processo no INCRA", pergunta:"A comunidade já se autodefiniu mas não sabe onde abrir o processo de titulação", resultado:"quilombola-onde-abrir"},
-      {id:"ql-rtid", icon:"🔎", curto:"RTID em andamento", curtoTecnico:"RTID em Elaboração", pergunta:"O processo foi aberto no INCRA e uma equipe está levantando a terra e a comunidade (RTID)", resultado:"quilombola-rtid"},
-      {id:"ql-imoveis", icon:"🏘️", curto:"Imóveis no território", curtoTecnico:"Identificação de Imóveis no Território", pergunta:"O levantamento identificou terras públicas e propriedades particulares dentro do território", resultado:"quilombola-imoveis-publicos-particulares"},
-      {id:"ql-contestacao", icon:"📣", curto:"RTID publicado / contestação", curtoTecnico:"Publicação do RTID / Contestações", pergunta:"O RTID já foi publicado e a comunidade (ou um vizinho) foi notificada, ou quer contestar", resultado:"quilombola-contestacao"},
-      {id:"ql-desapropriacao", icon:"⚖️", curto:"Desapropriar dono de fora", curtoTecnico:"Desapropriação de Ocupante Não Quilombola", pergunta:"O território foi reconhecido mas ainda tem dono de fora com título válido que precisa sair", resultado:"quilombola-desapropriacao"},
-      {id:"ql-desintrusao", icon:"🚷", curto:"Desintrusão", curtoTecnico:"Desintrusão", pergunta:"O território já foi reconhecido, mas ainda tem gente de fora morando lá", resultado:"quilombola-desintrusao"},
-      {id:"ql-titulacao", icon:"⏳", curto:"Esperando a titulação", curtoTecnico:"Aguardando Titulação Coletiva", pergunta:"As contestações foram resolvidas e estamos esperando a titulação", resultado:"quilombola-titulacao"},
-      {id:"ql-registro", icon:"🖋️", curto:"Falta registrar o título", curtoTecnico:"Registro Cartorial do Título", pergunta:"O título já foi expedido, falta o registro final", resultado:"quilombola-registro"}
+      {id:"ql-autodef", icon:"scroll-text", curto:"Ainda sem autodefinição", curtoTecnico:"Autodefinição e Certidão (FCP)", pergunta:"A comunidade ainda não tem certidão de autodefinição", resultado:"quilombola-autodefinicao"},
+      {id:"ql-onde-abrir", icon:"door-open", curto:"Onde abrir o processo", curtoTecnico:"Abertura do Processo no INCRA", pergunta:"A comunidade já se autodefiniu mas não sabe onde abrir o processo de titulação", resultado:"quilombola-onde-abrir"},
+      {id:"ql-rtid", icon:"file-search", curto:"RTID em andamento", curtoTecnico:"RTID em Elaboração", pergunta:"O processo foi aberto no INCRA e uma equipe está levantando a terra e a comunidade (RTID)", resultado:"quilombola-rtid"},
+      {id:"ql-imoveis", icon:"map-pinned", curto:"Imóveis no território", curtoTecnico:"Identificação de Imóveis no Território", pergunta:"O levantamento identificou terras públicas e propriedades particulares dentro do território", resultado:"quilombola-imoveis-publicos-particulares"},
+      {id:"ql-contestacao", icon:"megaphone", curto:"RTID publicado / contestação", curtoTecnico:"Publicação do RTID / Contestações", pergunta:"O RTID já foi publicado e a comunidade (ou um vizinho) foi notificada, ou quer contestar", resultado:"quilombola-contestacao"},
+      {id:"ql-desapropriacao", icon:"scale", curto:"Desapropriar dono de fora", curtoTecnico:"Desapropriação de Ocupante Não Quilombola", pergunta:"O território foi reconhecido mas ainda tem dono de fora com título válido que precisa sair", resultado:"quilombola-desapropriacao"},
+      {id:"ql-desintrusao", icon:"user-x", curto:"Desintrusão", curtoTecnico:"Desintrusão", pergunta:"O território já foi reconhecido, mas ainda tem gente de fora morando lá", resultado:"quilombola-desintrusao"},
+      {id:"ql-titulacao", icon:"hourglass", curto:"Esperando a titulação", curtoTecnico:"Aguardando Titulação Coletiva", pergunta:"As contestações foram resolvidas e estamos esperando a titulação", resultado:"quilombola-titulacao"},
+      {id:"ql-registro", icon:"stamp", curto:"Falta registrar o título", curtoTecnico:"Registro Cartorial do Título", pergunta:"O título já foi expedido, falta o registro final", resultado:"quilombola-registro"}
     ],
     "indigena": [
-      {id:"in-demanda", icon:"🚩", curto:"Iniciar a demarcação", curtoTecnico:"Identificação da Demanda Territorial", pergunta:"A comunidade quer provocar o início de um processo de demarcação", resultado:"indigena-demanda"},
-      {id:"in-estudo", icon:"🔬", curto:"Fase de estudo", curtoTecnico:"Estudos de Identificação (GT)", pergunta:"O processo está em fase de estudo (um antropólogo esteve ou vai à comunidade)", resultado:"indigena-estudo"},
-      {id:"in-rcid", icon:"📑", curto:"Relatório (RCID)", curtoTecnico:"Elaboração do RCID", pergunta:"O grupo técnico concluiu os estudos e está preparando o relatório (RCID)", resultado:"indigena-rcid"},
-      {id:"in-notificacao", icon:"📨", curto:"Fomos notificados", curtoTecnico:"Publicação do RCID / Contestações", pergunta:"Recebemos uma notificação sobre um processo de demarcação e queremos entender o que acontece", resultado:"indigena-contestacao"},
-      {id:"in-declaracao-limites", icon:"⏳", curto:"Esperando os limites", curtoTecnico:"Aguardando Declaração de Limites", pergunta:"O prazo de contestação terminou e estamos esperando a decisão sobre os limites", resultado:"indigena-declaracao-limites"},
-      {id:"in-demarcacao-fisica", icon:"🪧", curto:"Demarcação física", curtoTecnico:"Demarcação Física", pergunta:"Os limites foram declarados e a demarcação física (marcos, placas) está em andamento", resultado:"indigena-demarcacao-fisica"},
-      {id:"in-homologacao", icon:"✅", curto:"Falta homologar/registrar", curtoTecnico:"Homologação e Registro", pergunta:"A terra foi demarcada fisicamente e falta a homologação e o registro", resultado:"indigena-homologacao"},
-      {id:"in-indenizacoes", icon:"💰", curto:"Indenizar ocupantes", curtoTecnico:"Indenizações Cabíveis", pergunta:"Existem ocupantes não indígenas de boa-fé que precisam ser indenizados", resultado:"indigena-indenizacoes"},
-      {id:"in-desintrusao", icon:"🚷", curto:"Desintrusão", curtoTecnico:"Desintrusão", pergunta:"A terra já foi homologada, mas ainda tem gente de fora (não indígena) na área", resultado:"indigena-desintrusao"}
+      {id:"in-demanda", icon:"flag", curto:"Iniciar a demarcação", curtoTecnico:"Identificação da Demanda Territorial", pergunta:"A comunidade quer provocar o início de um processo de demarcação", resultado:"indigena-demanda"},
+      {id:"in-estudo", icon:"microscope", curto:"Fase de estudo", curtoTecnico:"Estudos de Identificação (GT)", pergunta:"O processo está em fase de estudo (um antropólogo esteve ou vai à comunidade)", resultado:"indigena-estudo"},
+      {id:"in-rcid", icon:"book-text", curto:"Relatório (RCID)", curtoTecnico:"Elaboração do RCID", pergunta:"O grupo técnico concluiu os estudos e está preparando o relatório (RCID)", resultado:"indigena-rcid"},
+      {id:"in-notificacao", icon:"mail", curto:"Fomos notificados", curtoTecnico:"Publicação do RCID / Contestações", pergunta:"Recebemos uma notificação sobre um processo de demarcação e queremos entender o que acontece", resultado:"indigena-contestacao"},
+      {id:"in-declaracao-limites", icon:"hourglass", curto:"Esperando os limites", curtoTecnico:"Aguardando Declaração de Limites", pergunta:"O prazo de contestação terminou e estamos esperando a decisão sobre os limites", resultado:"indigena-declaracao-limites"},
+      {id:"in-demarcacao-fisica", icon:"signpost", curto:"Demarcação física", curtoTecnico:"Demarcação Física", pergunta:"Os limites foram declarados e a demarcação física (marcos, placas) está em andamento", resultado:"indigena-demarcacao-fisica"},
+      {id:"in-homologacao", icon:"badge-check", curto:"Falta homologar/registrar", curtoTecnico:"Homologação e Registro", pergunta:"A terra foi demarcada fisicamente e falta a homologação e o registro", resultado:"indigena-homologacao"},
+      {id:"in-indenizacoes", icon:"hand-coins", curto:"Indenizar ocupantes", curtoTecnico:"Indenizações Cabíveis", pergunta:"Existem ocupantes não indígenas de boa-fé que precisam ser indenizados", resultado:"indigena-indenizacoes"},
+      {id:"in-desintrusao", icon:"user-x", curto:"Desintrusão", curtoTecnico:"Desintrusão", pergunta:"A terra já foi homologada, mas ainda tem gente de fora (não indígena) na área", resultado:"indigena-desintrusao"}
     ]
   };
 
@@ -1581,67 +1577,6 @@
     });
     document.getElementById("coverAboutBtn").addEventListener("click", openAbout);
   }
-  var astroLock = false;
-  var currentAstroWrap = null;
-  var currentAstroPills = null;
-  var currentAstroMeta = null;
-
-  // Largura do rótulo como fração da largura REAL (medida) do disco da bússola, não um
-  // valor fixo em px — isso é o que evita o texto vazar da tela em celulares estreitos:
-  // antes, um rótulo de 160px não encolhia junto com um disco que já tinha ficado menor
-  // que isso por causa do padding do card. Os valores abaixo são as mesmas proporções
-  // já validadas visualmente em telas largas (ex.: 160/420), só que agora recalculadas
-  // a partir do tamanho que o disco de fato ocupa.
-  // Roda grande (9 a 11 situações): o rótulo fica dentro da própria fatia.
-  var RODA_GRANDE = {inr:46, outr:125.5, raioPct:30.2, raioPct3:28.3};
-  function larguraRodaGrande(n, wrapPx, i){
-    // Três fatias: a de cima é mais larga que as de baixo.
-    if(n <= 3) return Math.round(wrapPx * (i === 0 ? 0.34 : 0.25));
-    return Math.min(132, Math.floor(2 * (RODA_GRANDE.raioPct/100) * wrapPx * Math.sin(Math.PI/n) * 0.92));
-  }
-  function getRadiusPct(n, flat){
-    if(flat) return 32;
-    return n <= 5 ? 37 : (n <= 7 ? 40 : (n <= 9 ? 44 : (n <= 11 ? 49 : 50)));
-  }
-  function pillWidthRatio(rich, n){
-    if(rich) return n <= 3 ? 0.29 : (n <= 7 ? 0.28 : (n <= 9 ? 0.245 : 0.205));
-    return n <= 5 ? 0.294 : (n <= 7 ? 0.256 : (n <= 9 ? 0.225 : 0.194));
-  }
-  // Teto de largura pela distância real entre dois rótulos vizinhos no círculo (corda),
-  // para que boxes nunca fiquem mais largos que o espaço que o próprio layout radial
-  // reserva entre eles — é isso que evita a sobreposição quando n é grande (9–11 opções)
-  // em telas estreitas, onde a largura "fixa por faixa" (pillWidthRatio) sozinha não
-  // encolhe o suficiente para acompanhar o espaçamento angular cada vez menor.
-  function chordWidthCeiling(n, flat, wrapPx){
-    if(n <= 1) return Infinity;
-    var radiusPx = (getRadiusPct(n, flat) / 100) * wrapPx;
-    var chordPx = 2 * radiusPx * Math.sin(Math.PI / n);
-    return chordPx * 0.86;
-  }
-  function computePillWidth(rich, n, wrapPx, flat){
-    var ratio = pillWidthRatio(rich, n);
-    var floor = rich ? (n >= 10 ? 60 : 76) : 56;
-    var ratioWidth = ratio * wrapPx;
-    var ceiling = chordWidthCeiling(n, !!flat, wrapPx);
-    return Math.max(floor, Math.round(Math.min(ratioWidth, ceiling)));
-  }
-  function relayoutAstroPills(){
-    if(!currentAstroWrap || !currentAstroPills || !currentAstroMeta) return;
-    var wrapPx = currentAstroWrap.offsetWidth;
-    if(!wrapPx) return;
-    var w = currentAstroMeta.grande ? larguraRodaGrande(currentAstroMeta.n, wrapPx) : computePillWidth(currentAstroMeta.rich, currentAstroMeta.n, wrapPx, currentAstroMeta.flat);
-    currentAstroPills.forEach(function(pill, i){ pill.style.width = (currentAstroMeta.grande ? larguraRodaGrande(currentAstroMeta.n, wrapPx, i) : w) + "px"; });
-  }
-  (function(){
-    var resizeTimer = null;
-    function onResize(){
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(relayoutAstroPills, 120);
-    }
-    window.addEventListener("resize", onResize);
-    window.addEventListener("orientationchange", onResize);
-  })();
-
   var cardEl = document.getElementById("card");
   var progressEl = document.getElementById("progress");
 
@@ -1869,7 +1804,7 @@
     btn.className = "option";
     btn.type = "button";
     btn.innerHTML =
-      (opts.icon ? '<span class="icon">'+opts.icon+'</span>' : '') +
+      (opts.icon ? '<span class="icon">'+icone(opts.icon)+'</span>' : '') +
       '<span class="label"><strong>'+opts.title+'</strong>'+(opts.desc ? '<span>'+opts.desc+'</span>' : '')+'</span>' +
       '<span class="chev">→</span>';
     btn.addEventListener("click", opts.onClick);
@@ -1888,265 +1823,177 @@
     return row;
   }
 
-  function astroTickMarks(){
-    var s = "";
-    for(var d=0; d<360; d+=10){
-      var rad = d*Math.PI/180;
-      var inr = 128, outr = (d%30===0) ? 140 : 134;
-      var x1 = 150+inr*Math.cos(rad), y1=150+inr*Math.sin(rad);
-      var x2 = 150+outr*Math.cos(rad), y2=150+outr*Math.sin(rad);
-      s += '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="var(--muted)" stroke-width="1" opacity="0.5"/>';
-    }
-    return s;
-  }
-
-  function astroSpokes(n){
-    var s = "";
-    for(var i=0;i<n;i++){
-      var ang = (-90 + i*(360/n) + (180/n)) * Math.PI/180;
-      var x1 = 150+58*Math.cos(ang), y1=150+58*Math.sin(ang);
-      var x2 = 150+118*Math.cos(ang), y2=150+118*Math.sin(ang);
-      s += '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="var(--line)" stroke-width="1"/>';
-    }
-    return s;
-  }
-
-  function astroCardinals(){
-    var pts = [["N",-90],["E",0],["S",90],["W",180]];
-    var s = "";
-    pts.forEach(function(p){
-      var rad = p[1]*Math.PI/180;
-      var x = 150+103*Math.cos(rad), y = 150+103*Math.sin(rad);
-      s += '<text class="astro-cardinal" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="middle" dominant-baseline="middle">'+p[0]+'</text>';
-    });
-    return s;
-  }
-
-  function astroDegreeLabels(){
-    var s = "";
-    for(var d=30; d<360; d+=30){
-      if(d===90 || d===180 || d===270) continue;
-      var rad = (d-90)*Math.PI/180;
-      var x = 150+153*Math.cos(rad), y = 150+153*Math.sin(rad);
-      s += '<text class="astro-degree" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="middle" dominant-baseline="middle">'+d+'</text>';
-    }
-    return s;
-  }
-
-  function astroWedges(n, colors, grande){
-    if(!colors) return "";
-    var s = "", inr = grande ? RODA_GRANDE.inr : 60, outr = grande ? RODA_GRANDE.outr : 132;
-    var gapDeg = n <= 3 ? 5 : (n <= 6 ? 3.5 : (n <= 9 ? 2 : 1.2));
-    for(var i=0;i<n;i++){
-      var center = -90 + i*(360/n);
-      var half = (180/n) - (gapDeg/2);
-      var a0 = (center-half)*Math.PI/180, a1 = (center+half)*Math.PI/180;
-      var x0 = 150+outr*Math.cos(a0), y0 = 150+outr*Math.sin(a0);
-      var x1 = 150+outr*Math.cos(a1), y1 = 150+outr*Math.sin(a1);
-      var xi1 = 150+inr*Math.cos(a1), yi1 = 150+inr*Math.sin(a1);
-      var xi0 = 150+inr*Math.cos(a0), yi0 = 150+inr*Math.sin(a0);
-      var large = (half*2) > 180 ? 1 : 0;
-      var d = "M"+x0.toFixed(1)+" "+y0.toFixed(1)+
-        " A"+outr+" "+outr+" 0 "+large+" 1 "+x1.toFixed(1)+" "+y1.toFixed(1)+
-        " L"+xi1.toFixed(1)+" "+yi1.toFixed(1)+
-        " A"+inr+" "+inr+" 0 "+large+" 0 "+xi0.toFixed(1)+" "+yi0.toFixed(1)+" Z";
-      var c = colors[i] || {};
-      s += '<g class="astro-wedge" data-i="'+i+'" style="color:'+(c.glow||"var(--accent)")+'">';
-      s += '<path class="wedge-fill" d="'+d+'" fill="'+(c.fill||"transparent")+'" stroke="'+(c.glow||"var(--accent)")+'" stroke-opacity="0.75"></path>';
-      s += '</g>';
-    }
-    return s;
-  }
-
-  // Pontos de quebra invisíveis (&shy;) para palavras longas não saírem da caixa na roda.
+  // Pontos de quebra invisíveis (&shy;) para palavras longas não saírem da fatia.
   function quebravel(t){
     return t.replace(/Georreferenciamento/g, "Georrefe&shy;rencia&shy;mento").replace(/Desmembramento/g, "Desmem&shy;bramento")
       .replace(/Desapropriação/g, "Desapro&shy;priação").replace(/Indenização/g, "Indeni&shy;zação")
-      .replace(/Cooperação/g, "Coope&shy;ração").replace(/Quilombola/g, "Quilom&shy;bola").replace(/\//g, "/<wbr>");
+      .replace(/Cooperação/g, "Coope&shy;ração").replace(/\//g, "/<wbr>");
   }
 
-  // Aro de bússola: marcas de grau, números a cada 30° e pontos cardeais, fixos em volta das fatias.
-  function aroBussola(){
-    var s = '<circle cx="150" cy="150" r="148.5" class="aro-linha"></circle><circle cx="150" cy="150" r="128.5" class="aro-linha fina"></circle>';
-    var card = {0:"N", 90:"L", 180:"S", 270:"O"};
-    for(var g=0; g<360; g+=5){
-      var a = (g-90)*Math.PI/180, maior = g % 30 === 0;
-      var r1 = 128.5, r2 = maior ? 133.5 : (g % 10 === 0 ? 132 : 130.8);
-      s += '<line class="aro-marca' + (maior ? " maior" : "") + '" x1="' + (150+r1*Math.cos(a)).toFixed(2) + '" y1="' + (150+r1*Math.sin(a)).toFixed(2) +
-        '" x2="' + (150+r2*Math.cos(a)).toFixed(2) + '" y2="' + (150+r2*Math.sin(a)).toFixed(2) + '"></line>';
-      if(maior){
-        s += '<text class="' + (card[g] ? "aro-cardeal" : "aro-grau") + '" x="' + (150+141*Math.cos(a)).toFixed(2) + '" y="' + (150+141*Math.sin(a)).toFixed(2) +
-          '" text-anchor="middle" dominant-baseline="central">' + (card[g] || g) + '</text>';
-      }
-    }
-    return s;
-  }
+  /* ===== Roda seletora mecânica =====
+     Mesmas opções de antes (titulo, subtitulo, options, wedgeColors, sidePanel, onBack, onPick),
+     mais "fases": índice da fatia ligada a cada item do rodapé. */
+  var RODA = {inr:47, outr:126, corpo:133, pe:142.5, topo:148.5};
+  var TEMPO_GIRO = 720;
   var semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var ultimaRoda = null;
+  var rodaEscolhida = {};   // última fatia escolhida em cada roda, para manter ao voltar
+
+  function rodaXY(r, graus, c){
+    var a = (graus - 90) * Math.PI/180; c = c === undefined ? 150 : c;
+    return (c + r*Math.cos(a)).toFixed(2) + " " + (c + r*Math.sin(a)).toFixed(2);
+  }
+  // Contorno de dentes trapezoidais entre dois ângulos.
+  function rodaDentes(g0, g1, qtd, pe, topo, c){
+    var p = (g1 - g0)/qtd, d = "";
+    for(var i=0;i<qtd;i++){
+      var g = g0 + i*p;
+      d += (i ? "L" : "") + rodaXY(pe, g, c) + "L" + rodaXY(pe, g + p*.24, c) + "L" + rodaXY(topo, g + p*.36, c) +
+        "L" + rodaXY(topo, g + p*.64, c) + "L" + rodaXY(pe, g + p*.76, c);
+    }
+    return d + "L" + rodaXY(pe, g1, c);
+  }
+  function rodaSetor(r1, r2, g0, g1){
+    var grande = (g1 - g0) > 180 ? 1 : 0;
+    return "M" + rodaXY(r2, g0) + "A" + r2 + " " + r2 + " 0 " + grande + " 1 " + rodaXY(r2, g1) +
+      "L" + rodaXY(r1, g1) + "A" + r1 + " " + r1 + " 0 " + grande + " 0 " + rodaXY(r1, g0) + "Z";
+  }
+  function rodaCirculo(r, c){ c = c === undefined ? 150 : c; return "M" + (c-r) + " " + c + "a" + r + " " + r + " 0 1 0 " + 2*r + " 0a" + r + " " + r + " 0 1 0 " + (-2*r) + " 0Z"; }
+
+  function rodaGiroSvg(n, cores){
+    var passo = 360/n, dentes = Math.round(90/n), s = "", folga = n <= 3 ? .9 : .55;
+    for(var i=0;i<n;i++){
+      var g0 = i*passo - passo/2, g1 = g0 + passo, lg = passo > 180 ? 1 : 0;
+      var d = "M" + rodaDentes(g0, g1, dentes, RODA.pe, RODA.topo) + "L" + rodaXY(RODA.corpo, g1) +
+        "A" + RODA.corpo + " " + RODA.corpo + " 0 " + lg + " 0 " + rodaXY(RODA.corpo, g0) + "Z";
+      var marcas = "", qt = dentes;
+      for(var k=0;k<qt;k++){ var g = g0 + (k + .5)*passo/qt; marcas += "M" + rodaXY(131.6, g) + "L" + rodaXY(k === Math.floor(qt/2) ? 127.6 : 129.4, g); }
+      s += '<g class="roda-setor" data-i="' + i + '"><path class="roda-dentes" d="' + d + '"></path><path class="roda-dentes-acesos" d="' + d + '"></path>' +
+        '<path class="roda-marcas" d="' + marcas + '"></path></g>' +
+        '<g class="roda-fatia" data-i="' + i + '" style="--cor:' + cores[i].glow + '"><path d="' + rodaSetor(RODA.inr + 1, RODA.outr, g0 + folga, g1 - folga) + '"></path></g>';
+    }
+    return '<svg class="roda-giro" viewBox="0 0 300 300" aria-hidden="true"><defs>' +
+      // Gradientes radiais: não mudam de cara quando a roda gira.
+      '<radialGradient id="rodaMetal" gradientUnits="userSpaceOnUse" cx="150" cy="150" r="149">' +
+        '<stop offset=".88" style="stop-color:color-mix(in srgb, var(--accent) 34%, #0B130F)"/><stop offset=".915" style="stop-color:color-mix(in srgb, var(--accent) 66%, #2A332E)"/>' +
+        '<stop offset=".95" style="stop-color:color-mix(in srgb, var(--accent) 46%, #1A221E)"/><stop offset="1" style="stop-color:color-mix(in srgb, var(--accent) 58%, #39433D)"/></radialGradient>' +
+      '<radialGradient id="rodaMetalAceso" gradientUnits="userSpaceOnUse" cx="150" cy="150" r="149">' +
+        '<stop offset=".88" style="stop-color:color-mix(in srgb, var(--accent) 70%, #0B130F)"/><stop offset=".915" style="stop-color:color-mix(in srgb, var(--accent) 72%, #fff)"/>' +
+        '<stop offset="1" style="stop-color:var(--accent)"/></radialGradient></defs>' + s +
+      '<path class="roda-aro-miolo" fill-rule="evenodd" d="M' + rodaDentes(0, 360, 54, 43, 45.6) + "Z" + rodaCirculo(38.5) + '"></path></svg>';
+  }
+  function rodaMioloSvg(x, y, r, qtd){
+    // Engrenagem vazada, em SVG próprio para girar em torno do seu centro.
+    var d = "M" + rodaDentes(0, 360, qtd, r*.84, r, 0) + "Z" + rodaCirculo(r*.17, 0), furos = 5;
+    for(var i=0;i<furos;i++) d += rodaFuro(r*.32, r*.66, i*72 + 9, i*72 + 63);
+    return '<svg class="roda-miolo" viewBox="' + [-r, -r, 2*r, 2*r].join(" ") + '" aria-hidden="true" style="left:' + ((150+x-r)/3) + '%;top:' + ((150+y-r)/3) + '%;width:' + (2*r/3) + '%;height:' + (2*r/3) + '%">' +
+      '<path fill="currentColor" fill-rule="evenodd" d="' + d + '"></path></svg>';
+  }
+  function rodaFuro(r1, r2, g0, g1){
+    return "M" + rodaXY(r2, g0, 0) + "A" + r2 + " " + r2 + " 0 0 1 " + rodaXY(r2, g1, 0) + "L" + rodaXY(r1, g1, 0) + "A" + r1 + " " + r1 + " 0 0 0 " + rodaXY(r1, g0, 0) + "Z";
+  }
 
   function renderAstrolabe(opts){
-    astroLock = false;
-    var selectedIndex = null;
+    var n = opts.options.length, passo = 360/n, tres = n <= 3;
+    var chave = [state.step, state.territorio, state.esfera].join("|");
+    var angulo = 0, escolhida = null, ocupada = false, relogio = null;
 
-    if(opts.onBack){
-      cardEl.appendChild(backRow(opts.backLabel, opts.onBack));
-    }
+    if(opts.onBack) cardEl.appendChild(backRow(opts.backLabel, opts.onBack));
 
     var stage = document.createElement("div");
     stage.className = "astro-stage";
+    stage.innerHTML = '<p class="astro-question"></p>' + (opts.subtitulo ? '<p class="astro-sub"></p>' : "");
+    stage.querySelector(".astro-question").textContent = opts.titulo;
+    if(opts.subtitulo) stage.querySelector(".astro-sub").textContent = opts.subtitulo;
 
-    var q = document.createElement("p");
-    q.className = "astro-question";
-    q.textContent = opts.titulo;
-    stage.appendChild(q);
+    var roda = document.createElement("div");
+    roda.className = "roda sem-transicao" + (tres ? " tres" : "") + (n >= 10 ? " apertada" : "");
+    roda.innerHTML = rodaGiroSvg(n, opts.wedgeColors) +
+      '<svg class="roda-luz" viewBox="0 0 300 300" aria-hidden="true"><defs>' +
+        '<linearGradient id="rodaZenite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".3" stop-color="#fff" stop-opacity=".07"/>' +
+        '<stop offset=".62" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient></defs>' +
+        '<path fill="url(#rodaZenite)" fill-rule="evenodd" d="' + rodaCirculo(RODA.pe) + rodaCirculo(RODA.corpo) + rodaCirculo(43) + rodaCirculo(38.5) + '"></path>' +
+        '<circle class="roda-nucleo" cx="150" cy="150" r="38.5"></circle></svg>' +
+      rodaMioloSvg(-9, -8, 24, 20) + rodaMioloSvg(12, 11, 19, 16) +
+      '<svg class="roda-fixo" viewBox="0 0 300 300" aria-hidden="true"><g class="roda-agulha">' +
+        '<path class="roda-agulha-n" d="M150 97L150 150L143.5 150Z"></path><path class="roda-agulha-n2" d="M150 97L156.500 150L150 150Z"></path>' +
+        '<path class="roda-agulha-s" d="M150 203L150 150L143.5 150Z"></path><path class="roda-agulha-s2" d="M150 203L156.500 150L150 150Z"></path></g>' +
+        '<circle class="roda-pino" cx="150" cy="150" r="5"></circle>' +
+        '<path class="roda-trava" d="M146 -1H154V7.5L150 13.500L146 7.5Z"></path></svg>' +
+      '<div class="roda-nomes"></div>';
+    stage.appendChild(roda);
 
-    if(opts.subtitulo){
-      var sub = document.createElement("p");
-      sub.className = "astro-sub";
-      sub.textContent = opts.subtitulo;
-      stage.appendChild(sub);
+    var giroEl = roda.querySelector(".roda-giro"), nomesEl = roda.querySelector(".roda-nomes"), miolos = roda.querySelectorAll(".roda-miolo");
+    var setores = roda.querySelectorAll(".roda-setor"), fatias = roda.querySelectorAll(".roda-fatia"), nomes = [];
+    var raio = tres ? 28.3 : 30.2, larguraFatia = 2*raio*Math.sin(Math.PI/n)*.92;
+    opts.options.forEach(function(opt, i){
+      var a = (i*passo - 90) * Math.PI/180, b = document.createElement("button");
+      b.type = "button"; b.className = "roda-nome";
+      b.style.left = (50 + raio*Math.cos(a)) + "%"; b.style.top = (50 + raio*Math.sin(a)) + "%";
+      b.style.width = (tres ? (i === 0 ? 34 : 25) : larguraFatia) + "%";
+      b.style.setProperty("--cor", opts.wedgeColors[i].glow);
+      b.innerHTML = icone(opt.icon) + "<strong>" + (tres ? opt.label : quebravel(opt.label)) + "</strong>" + (opt.desc ? '<span class="desc">' + opt.desc + "</span>" : "");
+      if(opt.full) b.title = opt.full;
+      nomes.push(b); nomesEl.appendChild(b);
+      [b, fatias[i]].forEach(function(el){
+        el.addEventListener("click", function(){ escolher(i, true); });
+        el.addEventListener("pointerenter", function(e){ if(e.pointerType === "mouse" && !ocupada) focar(i); });
+        el.addEventListener("pointerleave", function(){ if(!ocupada) focar(escolhida); });
+      });
+      b.addEventListener("focus", function(){ if(!ocupada && b.matches(":focus-visible")) focar(i); });
+      b.addEventListener("blur", function(){ if(!ocupada) focar(escolhida); });
+    });
+
+    function focar(i){
+      roda.classList.toggle("com-foco", i !== null);
+      nomes.forEach(function(el, k){ el.classList.toggle("foco", k === i); fatias[k].classList.toggle("foco", k === i); });
+    }
+    function progresso(i){ setores.forEach(function(el, k){ el.classList.toggle("aceso", i !== null && k <= i); }); }
+    // Só transform: o navegador compõe na GPU, e nomes e roda usam a mesma curva (ficam sempre de pé).
+    function girar(graus){
+      var salto = Math.abs(graus - angulo);
+      // Mesmo recuo da catraca em qualquer giro: em voltas longas a curva 1.56 passaria demais do ponto.
+      roda.style.setProperty("--encaixe", "cubic-bezier(.34," + (1 + .56*Math.min(1, 70/Math.max(1, salto))).toFixed(2) + ",.64,1)");
+      angulo = graus;
+      giroEl.style.transform = nomesEl.style.transform = "rotate(" + graus + "deg)";
+      nomes.forEach(function(el){ el.style.transform = "translate(-50%,-50%) rotate(" + (-graus) + "deg)"; });
+      miolos[0].style.transform = "rotate(" + (-graus*1.5) + "deg)";
+      miolos[1].style.transform = "rotate(" + (-graus*1.9 + 9) + "deg)";
+    }
+    function travar(){ roda.classList.remove("travou"); void roda.offsetWidth; roda.classList.add("travou"); }
+    // Gira pelo caminho mais curto até a fatia parar na trava das 12h. Com "abrir", segue para a orientação.
+    function escolher(i, abrir){
+      if(ocupada) return;
+      if(abrir) ocupada = true;
+      clearTimeout(relogio);
+      var delta = ((-i*passo - angulo) % 360 + 540) % 360 - 180, parado = Math.abs(delta) < .01;
+      escolhida = i; if(!tres) rodaEscolhida[chave] = i;
+      focar(i); progresso(i); marcarFase(i); girar(angulo + delta);
+      relogio = setTimeout(function(){
+        travar();
+        if(abrir) setTimeout(function(){ if(roda.isConnected) opts.onPick(opts.options[i].value); }, semMovimento.matches ? 60 : 300);
+      }, parado || semMovimento.matches ? 0 : TEMPO_GIRO);
     }
 
-    var astroWrap = document.createElement("div");
-    var n = opts.options.length;
-    var rich = !!opts.wedgeColors;
-    var grande = rich;
-    var agulhaCurta = grande ? 41 : (opts.flatWedges ? 53 : 0);
-    astroWrap.className = "astro-wrap" + (grande ? " astro-wrap-grande" + (n <= 3 ? " tres" : "") : (rich ? " astro-wrap-wide" : ""));
-    astroWrap.innerHTML =
-      '<svg class="astro-svg" viewBox="0 0 300 300" aria-hidden="true">' +
-        (grande ? '' : '<circle cx="150" cy="150" r="118" fill="none" stroke="var(--line)" stroke-width="1"></circle>') +
-        '<circle cx="150" cy="150" r="' + (grande ? 44 : 58) + '" fill="none" stroke="var(--line)" stroke-width="1"></circle>' +
-        aroBussola() +
-        '<g class="astro-ring-mech" id="astroRing">' + astroWedges(n, opts.wedgeColors, grande) + (grande ? '' : astroTickMarks() + astroSpokes(n)) + '</g>' +
-        (grande ? '' : astroDegreeLabels() + astroCardinals()) +
-      '</svg><div class="agulha-flutua"><svg class="agulha" viewBox="0 0 300 300" aria-hidden="true">' +
-        '<g class="astro-needle-group">' +
-          '<polygon class="astro-needle-n" points="150,' + (agulhaCurta ? 150 - agulhaCurta : 24) + ' 158,150 150,140 142,150"></polygon>' +
-          '<polygon class="astro-needle-s" points="150,' + (agulhaCurta ? 150 + agulhaCurta : 222) + ' 158,150 150,160 142,150"></polygon>' +
-        '</g>' +
-        '<circle cx="150" cy="150" r="11" class="astro-pivot-ring"></circle>' +
-        '<circle cx="150" cy="150" r="5.5" class="astro-center-pin"></circle>' +
-      '</svg></div>';
-
-    var labelsLayer = document.createElement("div");
-    labelsLayer.className = "astro-labels";
-
-    // O disco (astroWrap) já precisa estar no DOM de verdade para medirmos sua largura
-    // renderizada — por isso ele é anexado à página antes de calcularmos o tamanho dos
-    // rótulos, em vez de depois. Isso garante que a largura do rótulo sempre acompanhe
-    // o espaço realmente disponível (que muda com o padding do card em cada tamanho de
-    // tela), e não um valor fixo pensado só para desktop.
-    astroWrap.appendChild(labelsLayer);
-    stage.appendChild(astroWrap);
+    var fases = [];
+    function marcarFase(i){
+      fases.forEach(function(b){ if(+b.dataset.fatia === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    }
     if(opts.sidePanel){
-      var situLayoutEarly = document.createElement("div");
-      situLayoutEarly.className = "situ-layout";
-      situLayoutEarly.appendChild(stage);
-      var asideEarly = document.createElement("aside");
-      asideEarly.className = "situ-aside";
-      asideEarly.innerHTML = opts.sidePanel;
-      situLayoutEarly.appendChild(asideEarly);
-      cardEl.appendChild(situLayoutEarly);
+      var layout = document.createElement("div"), aside = document.createElement("aside");
+      layout.className = "situ-layout"; aside.className = "situ-aside"; aside.innerHTML = opts.sidePanel;
+      layout.appendChild(stage); layout.appendChild(aside); cardEl.appendChild(layout);
+      fases = [].slice.call(aside.querySelectorAll(".fase"));
+      fases.forEach(function(b){ b.addEventListener("click", function(){ escolher(+b.dataset.fatia, false); }); });
     } else {
       cardEl.appendChild(stage);
     }
 
-    // Fatias integradas: centraliza o rótulo no meio do setor (raio 60–132 de 300 → 32%).
-    var isFlat = !!(rich && opts.flatWedges);
-    var radiusPct = grande ? (n <= 3 ? RODA_GRANDE.raioPct3 : RODA_GRANDE.raioPct) : getRadiusPct(n, isFlat);
-    var wrapPx = astroWrap.offsetWidth || (rich ? 420 : 320);
-    var pillWidth = grande ? larguraRodaGrande(n, wrapPx) : computePillWidth(rich, n, wrapPx, isFlat);
-
-    var pills = [];
-    opts.options.forEach(function(opt, i){
-      var angle = (-90 + i * (360/n)) * Math.PI/180;
-      var leftPct = 50 + radiusPct * Math.cos(angle);
-      var topPct = 50 + radiusPct * Math.sin(angle);
-      var pill = document.createElement("button");
-      pill.type = "button";
-      pill.className = "astro-label" + (rich ? " rich flat" + (grande ? (n > 3 ? " na-fatia" + (n >= 10 ? " apertada" : "") : "") : "") : "");
-      pill.style.left = leftPct + "%";
-      pill.style.top = topPct + "%";
-      pill.style.width = pillWidth + "px";
-      if(rich){
-        pill.innerHTML = '<span class="astro-ic">'+(opt.icon||"")+'</span><strong>'+(opts.flatWedges ? opt.label : quebravel(opt.label))+'</strong>' +
-          (opt.desc ? '<span class="astro-desc">'+opt.desc+'</span>' : "");
-        if(opts.wedgeColors && opts.wedgeColors[i]) pill.style.setProperty("--wedge-glow", opts.wedgeColors[i].glow);
-      } else {
-        pill.textContent = opt.label;
-      }
-      if(opt.full) pill.title = opt.full;
-      pill.addEventListener("click", function(){
-        if(astroLock) return;
-        astroLock = true;
-        selectedIndex = i;
-        pills.forEach(function(p, pi){ p.classList.toggle("chosen", pi===i); });
-        var wedges = astroWrap.querySelectorAll(".astro-wedge");
-        wedges.forEach(function(w, wi){
-          w.classList.toggle("wedge-active", wi===i);
-          w.classList.toggle("wedge-dim", wi!==i);
-        });
-        // Gira pelo caminho mais curto até a fatia escolhida parar no ponteiro.
-        var alvo = -i * 360/n, delta = ((alvo - anguloRoda) % 360 + 540) % 360 - 180;
-        if(Math.abs(delta) < 1) delta = 360;
-        girar(anguloRoda + delta, 22, 5.6);
-        setTimeout(function(){ if(astroWrap.isConnected) opts.onPick(opt.value); }, semMovimento.matches ? 230 : 1450);
-      });
-      pills.push(pill);
-      labelsLayer.appendChild(pill);
-    });
-
-    var ringEl = astroWrap.querySelector("#astroRing"), agulhaEl = astroWrap.querySelector(".agulha");
-    var anguloRoda = 0, giroId = 0;
-    function posicionar(graus){
-      anguloRoda = graus;
-      ringEl.setAttribute("transform", "rotate(" + graus.toFixed(2) + " 150 150)");
-      pills.forEach(function(pill, i){
-        var a = (-90 + i*(360/n) + graus) * Math.PI/180;
-        pill.style.left = (50 + radiusPct*Math.cos(a)) + "%";
-        pill.style.top = (50 + radiusPct*Math.sin(a)) + "%";
-      });
-    }
-    // Movimento de bússola em líquido: o mostrador desliza até o alvo, passa um pouco e assenta
-    // balançando; a agulha sente o arrasto, atrasa e oscila até firmar.
-    function girar(destino, rigidez, amortecimento){
-      var id = ++giroId, antes = null, vel = 0, agulha = 0, velAgulha = 0;
-      if(semMovimento.matches){ posicionar(destino); return; }
-      astroWrap.classList.add("girando");
-      function quadro(t){
-        if(id !== giroId || !astroWrap.isConnected) return;
-        var resta = antes === null ? 0 : Math.min(0.05, (t - antes)/1000);
-        antes = t;
-        while(resta > 0){
-          var dt = Math.min(resta, 0.008); resta -= dt;
-          var ac = -rigidez*(anguloRoda - destino) - amortecimento*vel;
-          vel += ac*dt; anguloRoda += vel*dt;
-          var acAg = -26*agulha - 2.6*velAgulha + 0.55*vel;
-          velAgulha += acAg*dt; agulha += velAgulha*dt;
-        }
-        posicionar(anguloRoda);
-        agulhaEl.style.transform = "rotate(" + agulha.toFixed(2) + "deg)";
-        if(Math.abs(vel) < 14) astroWrap.classList.remove("girando");
-        if(Math.abs(vel) + Math.abs(anguloRoda - destino) + Math.abs(velAgulha) + Math.abs(agulha) > 0.25) requestAnimationFrame(quadro);
-        else { posicionar(destino); agulhaEl.style.transform = ""; }
-      }
-      requestAnimationFrame(quadro);
-    }
-    // Uma volta ao abrir cada roda; não repete ao trocar de modo ou de tamanho de tela.
-    var chaveRoda = [state.step, state.territorio, state.esfera].join("|");
-    if(chaveRoda !== ultimaRoda && !semMovimento.matches){
-      posicionar(-220);
-      girar(0, 9, 3.6);
-    }
-    ultimaRoda = chaveRoda;
-
-    // Referências para o reajuste ao redimensionar a janela/girar o celular (ver
-    // relayoutAstroPills, registrada uma única vez perto do topo do script).
-    currentAstroWrap = astroWrap;
-    currentAstroPills = pills;
-    currentAstroMeta = {rich: rich, n: n, flat: isFlat, grande: grande};
-    relayoutAstroPills();
+    // Estado inicial sem animação: mantém a última escolha ao voltar ou trocar de modo.
+    girar(0);
+    var anterior = rodaEscolhida[chave];
+    if(anterior !== undefined && anterior < n){ escolhida = anterior; girar(-anterior*passo); focar(anterior); progresso(anterior); marcarFase(anterior); }
+    void roda.offsetWidth;
+    roda.classList.remove("sem-transicao");
   }
 
   function textoOrientacao(r, d, aviso){
@@ -2256,15 +2103,32 @@
       var aside = document.createElement("aside"); aside.className = "situ-aside";
       aside.style.marginTop = "20px"; aside.innerHTML = painelHtml;
       cardEl.appendChild(aside);
+      // No celular, o item do rodapé leva até a opção correspondente da lista.
+      aside.querySelectorAll(".fase").forEach(function(b){
+        b.addEventListener("click", function(){
+          var opcoes = grid.querySelectorAll(".option"), alvo = opcoes[+b.dataset.fatia];
+          opcoes.forEach(function(o){ o.classList.toggle("indicada", o === alvo); });
+          alvo.scrollIntoView({block:"center", behavior:semMovimento.matches ? "auto" : "smooth"});
+          alvo.focus({preventScroll:true});
+        });
+      });
     }
   }
+
+  // Situação que cada item de "Etapas do processo" aponta na roda (por id, para não depender da ordem).
+  var FASE_SITUACAO = {
+    "uc|federal":["uc-fed-estudo","uc-fed-prelim-geo","uc-fed-retificacao","uc-fed-unificacao"],
+    "uc|estadual":["uc-est-estudo","uc-est-prelim-geo","uc-est-retificacao","uc-est-unificacao"],
+    "uc|municipal":["uc-mun-matricula","uc-mun-prelim-geo","uc-mun-particulares","uc-mun-propria"],
+    "quilombola":["ql-autodef","ql-rtid","ql-contestacao","ql-desapropriacao","ql-desintrusao","ql-titulacao"],
+    "indigena":["in-rcid","in-declaracao-limites","in-demarcacao-fisica","in-homologacao","in-homologacao"]
+  };
 
   function draw(){
     if(state.step === "cover"){
       shellEl.style.display = "none";
       disclaimerEl.style.display = "none";
       coverEl.style.display = "block";
-      ultimaRoda = null;
       renderCover();
       return;
     }
@@ -2272,7 +2136,6 @@
     disclaimerEl.style.display = "";
     coverEl.style.display = "none";
 
-    if(state.step === "resultado") ultimaRoda = null;
     crumbs();
     cardEl.innerHTML = "";
     cardEl.classList.remove("fade-in");
@@ -2290,7 +2153,6 @@
         subtitulo:"Selecione a categoria para iniciar o diagnóstico e orientação passo a passo.",
         options: TERRITORIOS.map(function(t){ return {label:t.nome, value:t, icon:t.icon, desc:t.desc}; }),
         wedgeColors: TERRITORIO_WEDGES,
-        flatWedges:true,
         onBack:function(){ state.step = "cover"; render(); }, backLabel:"Página inicial",
         onPick:function(t){
           state.territorio = t.id;
@@ -2313,7 +2175,6 @@
         subtitulo:"Selecione a esfera de gestão pública responsável pela administração da área para prosseguir.",
         options: ESFERAS.map(function(e){ return {label:e.nome, value:e, icon:e.icon, desc:e.desc}; }),
         wedgeColors: ESFERA_WEDGES,
-        flatWedges:true,
         onBack:function(){ backTo("territorio"); }, backLabel:"Tipo de território",
         onPick:function(e){ state.esfera = e.id; state.step = "situacao"; render(); }
       });
@@ -2333,8 +2194,9 @@
           "<h4>" + dom.titulo + "</h4>" +
           "<p class=\"situ-blurb\">" + dom.blurb + "</p>" +
           "<p class=\"situ-fases-label\">Etapas do processo: " + dom.orgLabel + "</p>" +
-          "<ul class=\"situ-fases\">" + dom.fases.map(function(f){
-            return '<li><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + f + '</span></li>';
+          "<ul class=\"situ-fases\">" + dom.fases.map(function(f, k){
+            var alvo = (FASE_SITUACAO[situacaoKey()] || [])[k], fatia = lista.findIndex(function(s){ return s.id === alvo; });
+            return '<li><button type="button" class="fase" data-fatia="' + fatia + '"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + f + '</span></button></li>';
           }).join("") + "</ul>";
       }
       if(telaPequena.matches){
