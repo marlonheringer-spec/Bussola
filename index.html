@@ -280,8 +280,13 @@
   .astro-wrap.astro-wrap-wide{width:min(420px, 92%);}
   .astro-svg{width:100%; height:100%; display:block; overflow:visible;}
   .astro-ring-mech{}
-  .catraca-dentes{fill:none; stroke:color-mix(in srgb, var(--accent) 45%, var(--line)); stroke-width:1.4; stroke-linejoin:round;}
-  .catraca-lingueta{fill:var(--accent); transform-origin:150px -5px;}
+  .aro-linha{fill:none; stroke:color-mix(in srgb, var(--accent) 60%, var(--line)); stroke-width:1.3;}
+  .aro-linha.fina{stroke-width:.8; opacity:.7;}
+  .aro-marca{stroke:var(--muted); stroke-width:.7; opacity:.75;}
+  .aro-marca.maior{stroke:var(--accent); stroke-width:1.2; opacity:1;}
+  .aro-cardeal{font-family:var(--font-display); font-size:10.5px; font-weight:700; fill:var(--accent);}
+  .aro-grau{font-family:var(--font-body); font-size:6px; font-weight:500; fill:var(--muted);}
+  @container (max-width: 400px){ .aro-grau{display:none;} }
   .astro-wrap.girando .wedge-fill, .astro-wrap.girando .astro-wedge, .astro-wrap.girando .astro-ic{filter:none !important; transition:none;}
   .astro-stage .astro-wrap-grande{margin-top:10px;}
   .astro-cardinal{font-family:var(--font-display); font-size:9px; font-weight:700; fill:var(--muted); opacity:0.75;}
@@ -362,7 +367,20 @@
   }
 
   .situ-layout{display:grid; grid-template-columns:minmax(0,1fr); gap:24px; align-items:start;}
-  .astro-wrap.astro-wrap-grande{width:min(620px, 100%);}
+  .astro-wrap.astro-wrap-grande{width:min(620px, 100%); animation:flutuar 6s ease-in-out infinite; transition:scale .6s ease;}
+  .astro-wrap.astro-wrap-grande.girando{scale:1.018;}
+  .astro-wrap-grande::before{
+    content:""; position:absolute; left:14%; right:14%; bottom:-16px; height:26px; border-radius:50%;
+    background:radial-gradient(closest-side, rgba(0,0,0,.55), transparent); animation:sombraFlutuar 6s ease-in-out infinite;
+  }
+  .agulha-flutua{position:absolute; inset:0; pointer-events:none; animation:agulhaViva 4.6s ease-in-out infinite;}
+  .agulha{width:100%; height:100%; display:block; overflow:visible; will-change:transform;}
+  @keyframes flutuar{0%,100%{translate:0 0;} 50%{translate:0 -5px;}}
+  @keyframes sombraFlutuar{0%,100%{opacity:1; scale:1;} 50%{opacity:.65; scale:.94;}}
+  @keyframes agulhaViva{0%,100%{rotate:-2.2deg;} 38%{rotate:1.9deg;} 64%{rotate:-.8deg;} 82%{rotate:1.2deg;}}
+  @media (prefers-reduced-motion:reduce){
+    .astro-wrap.astro-wrap-grande, .astro-wrap-grande::before, .agulha-flutua{animation:none; transition:none;}
+  }
   .astro-wrap.astro-wrap-grande.tres{width:min(500px, 100%);}
   .astro-label.rich.flat.na-fatia{padding:0; gap:3px;}
   .astro-label.rich.flat.na-fatia .astro-ic{font-size:1.35rem;}
@@ -1575,10 +1593,10 @@
   // já validadas visualmente em telas largas (ex.: 160/420), só que agora recalculadas
   // a partir do tamanho que o disco de fato ocupa.
   // Roda grande (9 a 11 situações): o rótulo fica dentro da própria fatia.
-  var RODA_GRANDE = {inr:50, outr:141, raioPct:33.6, raioPct3:31.3};
+  var RODA_GRANDE = {inr:46, outr:125.5, raioPct:30.2, raioPct3:28.3};
   function larguraRodaGrande(n, wrapPx, i){
     // Três fatias: a de cima é mais larga que as de baixo.
-    if(n <= 3) return Math.round(wrapPx * (i === 0 ? 0.36 : 0.26));
+    if(n <= 3) return Math.round(wrapPx * (i === 0 ? 0.34 : 0.25));
     return Math.min(132, Math.floor(2 * (RODA_GRANDE.raioPct/100) * wrapPx * Math.sin(Math.PI/n) * 0.92));
   }
   function getRadiusPct(n, flat){
@@ -1609,7 +1627,7 @@
   }
   function relayoutAstroPills(){
     if(!currentAstroWrap || !currentAstroPills || !currentAstroMeta) return;
-    var wrapPx = currentAstroWrap.getBoundingClientRect().width;
+    var wrapPx = currentAstroWrap.offsetWidth;
     if(!wrapPx) return;
     var w = currentAstroMeta.grande ? larguraRodaGrande(currentAstroMeta.n, wrapPx) : computePillWidth(currentAstroMeta.rich, currentAstroMeta.n, wrapPx, currentAstroMeta.flat);
     currentAstroPills.forEach(function(pill, i){ pill.style.width = (currentAstroMeta.grande ? larguraRodaGrande(currentAstroMeta.n, wrapPx, i) : w) + "px"; });
@@ -1947,16 +1965,21 @@
       .replace(/Cooperação/g, "Coope&shy;ração").replace(/Quilombola/g, "Quilom&shy;bola").replace(/\//g, "/<wbr>");
   }
 
-  var DENTES = 48;
-  function dentesCatraca(){
-    // Dentes assimétricos (serra), como numa catraca: sobem devagar e caem de uma vez.
-    var d = "", passo = 360 / DENTES;
-    for(var i=0;i<DENTES;i++){
-      var a = (-90 + i*passo) * Math.PI/180, b = (-90 + (i+1)*passo) * Math.PI/180;
-      d += (i ? "L" : "M") + (150+143.5*Math.cos(a)).toFixed(2) + " " + (150+143.5*Math.sin(a)).toFixed(2) +
-        "L" + (150+148.5*Math.cos(b)).toFixed(2) + " " + (150+148.5*Math.sin(b)).toFixed(2);
+  // Aro de bússola: marcas de grau, números a cada 30° e pontos cardeais, fixos em volta das fatias.
+  function aroBussola(){
+    var s = '<circle cx="150" cy="150" r="148.5" class="aro-linha"></circle><circle cx="150" cy="150" r="128.5" class="aro-linha fina"></circle>';
+    var card = {0:"N", 90:"L", 180:"S", 270:"O"};
+    for(var g=0; g<360; g+=5){
+      var a = (g-90)*Math.PI/180, maior = g % 30 === 0;
+      var r1 = 128.5, r2 = maior ? 133.5 : (g % 10 === 0 ? 132 : 130.8);
+      s += '<line class="aro-marca' + (maior ? " maior" : "") + '" x1="' + (150+r1*Math.cos(a)).toFixed(2) + '" y1="' + (150+r1*Math.sin(a)).toFixed(2) +
+        '" x2="' + (150+r2*Math.cos(a)).toFixed(2) + '" y2="' + (150+r2*Math.sin(a)).toFixed(2) + '"></line>';
+      if(maior){
+        s += '<text class="' + (card[g] ? "aro-cardeal" : "aro-grau") + '" x="' + (150+141*Math.cos(a)).toFixed(2) + '" y="' + (150+141*Math.sin(a)).toFixed(2) +
+          '" text-anchor="middle" dominant-baseline="central">' + (card[g] || g) + '</text>';
+      }
     }
-    return '<path class="catraca-dentes" d="' + d + 'Z"></path>';
+    return s;
   }
   var semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
   var ultimaRoda = null;
@@ -1988,22 +2011,23 @@
     var n = opts.options.length;
     var rich = !!opts.wedgeColors;
     var grande = rich;
-    var agulhaCurta = grande ? 46 : (opts.flatWedges ? 53 : 0);
+    var agulhaCurta = grande ? 41 : (opts.flatWedges ? 53 : 0);
     astroWrap.className = "astro-wrap" + (grande ? " astro-wrap-grande" + (n <= 3 ? " tres" : "") : (rich ? " astro-wrap-wide" : ""));
     astroWrap.innerHTML =
       '<svg class="astro-svg" viewBox="0 0 300 300" aria-hidden="true">' +
         (grande ? '' : '<circle cx="150" cy="150" r="118" fill="none" stroke="var(--line)" stroke-width="1"></circle>') +
-        '<circle cx="150" cy="150" r="' + (grande ? 48 : 58) + '" fill="none" stroke="var(--line)" stroke-width="1"></circle>' +
-        '<g class="astro-ring-mech" id="astroRing">' + dentesCatraca() + astroWedges(n, opts.wedgeColors, grande) + (grande ? '' : astroTickMarks() + astroSpokes(n)) + '</g>' +
+        '<circle cx="150" cy="150" r="' + (grande ? 44 : 58) + '" fill="none" stroke="var(--line)" stroke-width="1"></circle>' +
+        aroBussola() +
+        '<g class="astro-ring-mech" id="astroRing">' + astroWedges(n, opts.wedgeColors, grande) + (grande ? '' : astroTickMarks() + astroSpokes(n)) + '</g>' +
         (grande ? '' : astroDegreeLabels() + astroCardinals()) +
-        '<path class="catraca-lingueta" d="M145 -5 L155 -5 L151.5 6 Z"></path>' +
+      '</svg><div class="agulha-flutua"><svg class="agulha" viewBox="0 0 300 300" aria-hidden="true">' +
         '<g class="astro-needle-group">' +
           '<polygon class="astro-needle-n" points="150,' + (agulhaCurta ? 150 - agulhaCurta : 24) + ' 158,150 150,140 142,150"></polygon>' +
           '<polygon class="astro-needle-s" points="150,' + (agulhaCurta ? 150 + agulhaCurta : 222) + ' 158,150 150,160 142,150"></polygon>' +
         '</g>' +
         '<circle cx="150" cy="150" r="11" class="astro-pivot-ring"></circle>' +
         '<circle cx="150" cy="150" r="5.5" class="astro-center-pin"></circle>' +
-      '</svg>';
+      '</svg></div>';
 
     var labelsLayer = document.createElement("div");
     labelsLayer.className = "astro-labels";
@@ -2031,7 +2055,7 @@
     // Fatias integradas: centraliza o rótulo no meio do setor (raio 60–132 de 300 → 32%).
     var isFlat = !!(rich && opts.flatWedges);
     var radiusPct = grande ? (n <= 3 ? RODA_GRANDE.raioPct3 : RODA_GRANDE.raioPct) : getRadiusPct(n, isFlat);
-    var wrapPx = astroWrap.getBoundingClientRect().width || (rich ? 420 : 320);
+    var wrapPx = astroWrap.offsetWidth || (rich ? 420 : 320);
     var pillWidth = grande ? larguraRodaGrande(n, wrapPx) : computePillWidth(rich, n, wrapPx, isFlat);
 
     var pills = [];
@@ -2066,15 +2090,14 @@
         // Gira pelo caminho mais curto até a fatia escolhida parar no ponteiro.
         var alvo = -i * 360/n, delta = ((alvo - anguloRoda) % 360 + 540) % 360 - 180;
         if(Math.abs(delta) < 1) delta = 360;
-        var dur = semMovimento.matches ? 0 : 520 + Math.abs(delta) * 1.6;
-        girar(anguloRoda + delta, dur);
-        setTimeout(function(){ if(astroWrap.isConnected) opts.onPick(opt.value); }, dur + 230);
+        girar(anguloRoda + delta, 22, 5.6);
+        setTimeout(function(){ if(astroWrap.isConnected) opts.onPick(opt.value); }, semMovimento.matches ? 230 : 1450);
       });
       pills.push(pill);
       labelsLayer.appendChild(pill);
     });
 
-    var ringEl = astroWrap.querySelector("#astroRing"), linguetaEl = astroWrap.querySelector(".catraca-lingueta");
+    var ringEl = astroWrap.querySelector("#astroRing"), agulhaEl = astroWrap.querySelector(".agulha");
     var anguloRoda = 0, giroId = 0;
     function posicionar(graus){
       anguloRoda = graus;
@@ -2085,29 +2108,36 @@
         pill.style.top = (50 + radiusPct*Math.sin(a)) + "%";
       });
     }
-    function girar(destino, dur){
-      var id = ++giroId, origem = anguloRoda, t0 = null, passo = 360/DENTES;
-      if(!dur){ posicionar(destino); return; }
+    // Movimento de bússola em líquido: o mostrador desliza até o alvo, passa um pouco e assenta
+    // balançando; a agulha sente o arrasto, atrasa e oscila até firmar.
+    function girar(destino, rigidez, amortecimento){
+      var id = ++giroId, antes = null, vel = 0, agulha = 0, velAgulha = 0;
+      if(semMovimento.matches){ posicionar(destino); return; }
       astroWrap.classList.add("girando");
       function quadro(t){
         if(id !== giroId || !astroWrap.isConnected) return;
-        if(t0 === null) t0 = t;
-        var x = Math.min(1, (t - t0)/dur);
-        // Desacelera, passa um pouco do ponto e volta, como a catraca ao travar.
-        var c = 0.9, y = 1 + (c+1)*Math.pow(x-1,3) + c*Math.pow(x-1,2);
-        posicionar(origem + (destino - origem)*y);
-        var fase = ((anguloRoda % passo) + passo) % passo / passo;
-        linguetaEl.style.transform = x < 1 ? "rotate(" + (fase*16).toFixed(1) + "deg)" : "";
-        if(x < 1) requestAnimationFrame(quadro);
-        else astroWrap.classList.remove("girando");
+        var resta = antes === null ? 0 : Math.min(0.05, (t - antes)/1000);
+        antes = t;
+        while(resta > 0){
+          var dt = Math.min(resta, 0.008); resta -= dt;
+          var ac = -rigidez*(anguloRoda - destino) - amortecimento*vel;
+          vel += ac*dt; anguloRoda += vel*dt;
+          var acAg = -26*agulha - 2.6*velAgulha + 0.55*vel;
+          velAgulha += acAg*dt; agulha += velAgulha*dt;
+        }
+        posicionar(anguloRoda);
+        agulhaEl.style.transform = "rotate(" + agulha.toFixed(2) + "deg)";
+        if(Math.abs(vel) < 14) astroWrap.classList.remove("girando");
+        if(Math.abs(vel) + Math.abs(anguloRoda - destino) + Math.abs(velAgulha) + Math.abs(agulha) > 0.25) requestAnimationFrame(quadro);
+        else { posicionar(destino); agulhaEl.style.transform = ""; }
       }
       requestAnimationFrame(quadro);
     }
     // Uma volta ao abrir cada roda; não repete ao trocar de modo ou de tamanho de tela.
     var chaveRoda = [state.step, state.territorio, state.esfera].join("|");
     if(chaveRoda !== ultimaRoda && !semMovimento.matches){
-      posicionar(-360);
-      girar(0, 1300);
+      posicionar(-220);
+      girar(0, 9, 3.6);
     }
     ultimaRoda = chaveRoda;
 
