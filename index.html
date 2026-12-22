@@ -552,7 +552,7 @@
   }
   .br-leader{stroke-width:1.3; stroke-dasharray:2 3; opacity:0.55;}
   .br-callout-box{fill:rgba(10,19,15,0.82); stroke:rgba(255,255,255,0.14); stroke-width:1;}
-  .br-callout-title{fill:#ECF1EC; font-family:var(--font-display); font-weight:700; font-size:20px;}
+  .br-callout-title{fill:#ECF1EC; font-family:var(--font-display); font-weight:700; font-size:15.5px;}
   .br-callout-sub{fill:#A9BBB1; font-family:var(--font-body); font-size:16px;}
   .cover-foot{position:relative; z-index:1; text-align:center; font-size:0.74rem; color:#657A6D; padding:16px 24px 22px;}
 </style>
@@ -715,7 +715,7 @@
       titulo:"Território Quilombola",
       blurb:"Comunidades quilombolas em processo de autodefinição, identificação e titulação coletiva do território.",
       orgLabel:"INCRA",
-      fases:["Autodefinição","Relatório Técnico (RTID)","Portaria de Reconhecimento","Decreto (desapropriação, se houver)","Titulação"]
+      fases:["Autodefinição","Relatório Técnico (RTID)","Portaria de Reconhecimento","Decreto e desapropriação, se houver","Desintrusão, se houver","Titulação e registro"]
     },
     indigena:{
       titulo:"Terra Indígena",
@@ -761,6 +761,20 @@
     quilombola:{
       titulo:"Fontes oficiais — Território Quilombola",
       contatos:[
+        {
+          nome:"INCRA em Minas Gerais — Divisão de Territórios Quilombolas",
+          desc:"Setor que cuida dos processos de titulação quilombola em Minas Gerais. Em outro estado, procure a Superintendência Regional do INCRA correspondente.",
+          telefone:"(31) 3131-2085",
+          telefoneObs:"Sala da Cidadania: (31) 3131-2095, dias úteis, das 8h às 16h",
+          email:"divisao.quilombolas.mg@incra.gov.br / sala.cidadania.bhe@incra.gov.br",
+          endereco:"Av. Afonso Pena, 3500, Cruzeiro — CEP 30130-009 — Belo Horizonte/MG",
+          url:"https://www.gov.br/incra/pt-br/composicao/superintendencias-regionais/minas-gerais"
+        },
+        {
+          nome:"Defensoria Pública da União (DPU)",
+          desc:"Orientação e defesa jurídica gratuitas, inclusive para comunidades ainda sem certidão. O site informa a unidade mais próxima (página não aberta diretamente na conferência).",
+          url:"https://www.dpu.def.br/"
+        },
         {
           nome:"Fundação Cultural Palmares — Certidão de Autodefinição",
           desc:"Órgão federal responsável por emitir a certidão de autodefinição quilombola.",
@@ -879,9 +893,9 @@
       {id:"ql-imoveis", icon:"🏘️", curto:"Imóveis no território", curtoTecnico:"Identificação de Imóveis no Território", pergunta:"O levantamento identificou terras públicas e propriedades particulares dentro do território", resultado:"quilombola-imoveis-publicos-particulares"},
       {id:"ql-contestacao", icon:"📣", curto:"RTID publicado / contestação", curtoTecnico:"Publicação do RTID / Contestações", pergunta:"O RTID já foi publicado e a comunidade (ou um vizinho) foi notificada, ou quer contestar", resultado:"quilombola-contestacao"},
       {id:"ql-desapropriacao", icon:"⚖️", curto:"Desapropriar dono de fora", curtoTecnico:"Desapropriação de Ocupante Não Quilombola", pergunta:"O território foi reconhecido mas ainda tem dono de fora com título válido que precisa sair", resultado:"quilombola-desapropriacao"},
+      {id:"ql-desintrusao", icon:"🚷", curto:"Desintrusão", curtoTecnico:"Desintrusão", pergunta:"O território já foi reconhecido, mas ainda tem gente de fora morando lá", resultado:"quilombola-desintrusao"},
       {id:"ql-titulacao", icon:"⏳", curto:"Esperando a titulação", curtoTecnico:"Aguardando Titulação Coletiva", pergunta:"As contestações foram resolvidas e estamos esperando a titulação", resultado:"quilombola-titulacao"},
-      {id:"ql-registro", icon:"🖋️", curto:"Falta registrar o título", curtoTecnico:"Registro Cartorial do Título", pergunta:"O título já foi expedido, falta o registro final", resultado:"quilombola-registro"},
-      {id:"ql-desintrusao", icon:"🚷", curto:"Desintrusão", curtoTecnico:"Desintrusão", pergunta:"O território já tem título, mas ainda tem gente de fora morando lá", resultado:"quilombola-desintrusao"}
+      {id:"ql-registro", icon:"🖋️", curto:"Falta registrar o título", curtoTecnico:"Registro Cartorial do Título", pergunta:"O título já foi expedido, falta o registro final", resultado:"quilombola-registro"}
     ],
     "indigena": [
       {id:"in-demanda", icon:"🚩", curto:"Iniciar a demarcação", curtoTecnico:"Identificação da Demanda Territorial", pergunta:"A comunidade quer provocar o início de um processo de demarcação", resultado:"indigena-demanda"},
@@ -1060,36 +1074,42 @@
     },
     "quilombola-autodefinicao":{
       processo:"Autodefinição e Certidão da Fundação Cultural Palmares", status:"resumo",
-      tecnico:{resumo:"A comunidade se autodeclara remanescente de quilombo, com eficácia plena e imediata (STF, ADI 3.239) independentemente de certidão; a Certidão de Autodefinição da FCP é, na prática, o documento que instrui a abertura do processo no INCRA.",
+      tecnico:{resumo:"A comunidade se autodeclara remanescente de quilombo, com eficácia plena e imediata (STF, ADI 3.239) independentemente de certidão; a Certidão de Autodefinição da FCP não é condição do direito, mas o INCRA só inicia os trabalhos depois dela (IN 57/2009, art. 7º, §3º).",
         quem:"Fundação Cultural Palmares (certidão); INCRA (abertura do processo de titulação).",
         etapas:["Reunião da comunidade para formalizar a autodefinição, com assinatura da maioria absoluta (50% mais um) dos moradores com 18 anos ou mais — Comunidade / associação representativa","Registro formal da autodefinição (ata assinada em folhas numeradas, relato de trajetória histórica) — Comunidade","Protocolo, quando a comunidade optar por instruir o processo com certidão, junto à Fundação Cultural Palmares — Associação representativa / interessado","Eventual emissão de Certidão de Autodefinição pela FCP, como documento de instrução do processo (não como condição de existência do direito) — Fundação Cultural Palmares","Opcional: registro e mapeamento participativo do território autodeclarado na Plataforma de Territórios Tradicionais (MPF/CNPCT), como subsídio ao futuro RTID e à atuação do MPF — Comunidade / associação, com usuário cadastrante habilitado pela 6ª CCR/MPF"],
         doc:["Ata da reunião de autodefinição, no modelo do Anexo I da Portaria FCP nº 85/2026, com assinaturas em folhas identificadas e numeradas","Relato da trajetória histórica da comunidade, escrito, oral ou audiovisual (Anexo II)","Requerimento de registro (Anexo III)","Opcional: informações geoespaciais do território"],
         atencao:["Norma da certidão: Portaria FCP nº 85, de 16 de março de 2026, que criou o Cadastro Geral das Comunidades Quilombolas e revogou a Portaria nº 98/2007.","A ata não é analisada se tiver mais de doze meses (art. 3º, §6º).","Documentação incompleta: a comunidade é notificada e tem 60 dias, prorrogáveis uma vez (art. 4º).","Prazo de análise pela FCP: até 180 dias, prorrogável uma vez por igual período (art. 5º)."]},
-      cidadao:{resumo:"O primeiro passo é a própria comunidade se reconhecer como quilombola, reunida, com ata assinada contando a história do lugar. Esse direito já existe assim que a comunidade se declara — o certificado da Fundação Palmares só ajuda a destravar os próximos passos.",
+      cidadao:{resumo:"O primeiro passo é a própria comunidade se reconhecer como quilombola, reunida, com ata assinada contando a história do lugar. Esse direito já existe assim que a comunidade se declara — mas o INCRA só começa o trabalho da terra depois da certidão da Fundação Palmares.",
         quem:"A Fundação Cultural Palmares, pelo portal gov.br.",
-        etapas:["A comunidade se reúne e registra, em ata, a decisão de se autodefinir quilombola","Conta a própria história do lugar (escrita, falada ou em vídeo)","Se quiser, pede a Certidão de Autodefinição à Fundação Cultural Palmares pelo portal gov.br","Se quiser, desenha e registra o território na Plataforma de Territórios Tradicionais do Ministério Público Federal — isso deixa o território visível e ajuda nos passos seguintes"],
+        etapas:["A comunidade se reúne e registra, em ata, a decisão de se autodefinir quilombola","Conta a própria história do lugar (escrita, falada ou em vídeo)","Pede a Certidão de Autodefinição à Fundação Cultural Palmares pelo portal gov.br. O INCRA precisa dela para começar o trabalho","Se quiser, desenha e registra o território na Plataforma de Territórios Tradicionais do Ministério Público Federal — isso deixa o território visível e ajuda nos passos seguintes"],
         doc:["Ata da reunião da comunidade, assinada por mais da metade dos moradores com 18 anos ou mais","Pedido de registro, no modelo da Fundação Palmares","A história do lugar contada pela própria comunidade (escrita, falada ou em vídeo)"],
         atencao:["Peçam a certidão logo depois da reunião: a ata deixa de valer para o pedido depois de doze meses.","Vocês não precisam esperar o certificado sair para se considerarem quilombolas — esse direito é de vocês desde a autodeclaração."]}
     },
     "quilombola-contestacao":{
-      processo:"Publicação do RTID e fase de contestações", status:"verificado",
-      tecnico:{resumo:"O INCRA publica edital duas vezes no Diário Oficial da União e do estado, afixado na Prefeitura; ocupantes e confinantes são notificados individualmente. Prazo de contestação: 90 dias. O Comitê de Decisão Regional julga em até 180 dias; cabe recurso ao Conselho Diretor em 30 dias.",
+      processo:"Publicação do RTID e fase de contestações", status:"resumo",
+      tecnico:{resumo:"Aprovado o RTID na análise preliminar, o INCRA publica o edital, notifica ocupantes e confinantes e consulta os órgãos públicos. As contestações têm prazo de 90 dias e efeito suspensivo. Vencida essa fase, o Presidente do INCRA publica a portaria de reconhecimento.",
         quem:"INCRA (publicação e instrução); Comitê de Decisão Regional (julgamento); Conselho Diretor do INCRA (recurso).",
+        etapas:["Análise preliminar do RTID (IN 57/2009, art. 11) — Comitê de Decisão Regional", "Edital publicado duas vezes seguidas no Diário Oficial da União e no do estado, e afixado na Prefeitura (art. 11) — Superintendente Regional", "Notificação dos ocupantes e confinantes (art. 11, §2º) — INCRA", "Consulta aos órgãos públicos, com prazo comum de 30 dias; o silêncio vale como concordância (art. 12) — Órgãos consultados", "Contestação em 90 dias, com efeito suspensivo (art. 13) — Interessados", "Julgamento em até 180 dias; se o RTID mudar, há nova publicação (art. 14) — Comitê de Decisão Regional", "Recurso único em 30 dias, sem efeito suspensivo (art. 15) — Conselho Diretor do INCRA", "Sobreposição com unidade de conservação, terra indígena, faixa de fronteira ou área de segurança: conciliação entre os órgãos; se houver divergência, Casa Civil ou AGU (art. 16) — INCRA e órgão envolvido", "Portaria que reconhece e declara os limites, em 30 dias (art. 17) — Presidente do INCRA"],
         doc:["Razões instruídas com provas: títulos dominiais, laudos periciais, pareceres, testemunhas, fotografias, mapas"],
-        atencao:[]},
-      cidadao:{resumo:"Se o processo chegou nessa fase, o INCRA já estudou a área e publicou oficialmente os limites. Agora qualquer pessoa — inclusive vizinhos — tem 90 dias para apresentar objeções, com provas. Se você foi notificado, não ignore o prazo.",
-        quem:"Procure a Superintendência Regional do INCRA mais próxima.",
-        doc:["Qualquer documento ou prova que apoie sua posição, dentro do prazo de 90 dias"],
-        atencao:["Esse prazo de 90 dias é rígido — procure orientação jurídica (Defensoria Pública, por exemplo) o quanto antes."]}
+        atencao:["O prazo de 90 dias conta da publicação e das notificações."]},
+      cidadao:{resumo:"O estudo do INCRA sobre a terra de vocês ficou pronto. Agora ele é mostrado a todos, e quem não concordar pode reclamar.",
+        quem:"O INCRA do seu estado e a Defensoria Pública.",
+        etapas:["O estudo sai no jornal oficial do governo e fica pregado na prefeitura", "Os vizinhos e quem mora na área recebem um aviso", "Quem não concordar tem 90 dias para reclamar e mostrar provas. Vocês também podem reclamar, se faltou terra no estudo", "O INCRA responde em até 180 dias, cerca de 6 meses", "Quem não aceitar a resposta tem mais 30 dias para recorrer, uma vez só", "Depois disso, o INCRA publica a portaria, o papel que diz quais são os limites da terra de vocês"],
+        doc:["Papéis, fotos, mapas ou testemunhas que ajudem a provar o que vocês dizem"],
+        atencao:["Se chegar uma carta ou aviso, não deixem passar o prazo. Procurem logo a Defensoria Pública, que não cobra."]}
     },
     "quilombola-desintrusao":{
       processo:"Desintrusão (saída de ocupantes não quilombolas)", status:"resumo",
-      tecnico:{resumo:"Remoção efetiva, após indenização ou reassentamento, dos ocupantes não quilombolas do perímetro já reconhecido — termo de uso institucional do INCRA, sem artigo nomeado equivalente no Decreto 4.887/2003.",
-        quem:"INCRA, administrativamente.", doc:[],
-        atencao:["A execução material da remoção não está descrita em norma primária consultada."]},
-      cidadao:{resumo:"Depois que o título já saiu, ainda pode levar tempo até que as pessoas de fora que moravam na área sejam de fato indenizadas e saiam. Isso costuma ser lento, então o título ser seu não significa que a área já está 100% livre no dia seguinte.",
-        quem:"O INCRA acompanha essa etapa.", doc:[],
-        atencao:["Tenha paciência com essa fase — e cobre o acompanhamento do INCRA quando achar que está demorando demais."]}
+      tecnico:{resumo:"Saída dos ocupantes não quilombolas do território reconhecido, após desapropriação, indenização ou reassentamento, conforme a situação de cada um. O INCRA descreve a titulação como etapa posterior à desintrusão.",
+        quem:"INCRA; Justiça Federal, quando houver ação.",
+        etapas:["Identificação dos ocupantes não quilombolas e da situação de cada um — INCRA", "Título particular válido: desapropriação (IN 57/2009, art. 21) — INCRA e Justiça Federal", "Posse de boa-fé em terra pública: indenização das benfeitorias (IN INCRA nº 73/2012) — INCRA", "Agricultores que atendam à legislação agrária: reassentamento (IN 57/2009, art. 22) — Superintendência Regional", "Saída voluntária ou, se houver recusa, medida judicial (regra geral, sem artigo próprio na IN 57/2009) — INCRA e Justiça Federal", "Defesa da posse contra novas invasões, depois do título (Decreto 4.887/2003, art. 16) — Fundação Cultural Palmares"],
+        doc:[],
+        atencao:["Entre os critérios da IN 73/2012 noticiados estão área de até quatro módulos fiscais e ausência de empregados permanentes. O texto da norma não foi lido neste protótipo: confira antes de uso formal."]},
+      cidadao:{resumo:"Desintrusão é a saída das pessoas de fora que ainda estão na terra de vocês. Quem cuida disso é o governo.",
+        quem:"O INCRA. Se houver ameaça, também o Ministério Público Federal e a Defensoria Pública.",
+        etapas:["O INCRA vê quem é de fora e ainda está na terra de vocês", "Quem tem escritura que vale recebe o pagamento pela terra", "Quem não tem escritura, mas entrou de boa-fé, pode receber pela casa, pela cerca e pela roça", "Pequenos agricultores podem ser levados para outra terra", "Quem não quiser sair responde na Justiça"],
+        doc:[],
+        atencao:["Não tentem tirar ninguém por conta própria. É perigoso e pode prejudicar vocês.", "Se houver briga ou ameaça, procurem o Ministério Público Federal, a Defensoria Pública e o INCRA."]}
     },
     "indigena-estudo":{
       processo:"Estudos de Identificação e Delimitação", status:"verificado",
@@ -1273,14 +1293,16 @@
 
     "quilombola-onde-abrir":{
       processo:"Abertura do Processo de Titulação no INCRA", status:"resumo",
-      tecnico:{resumo:"A identificação, delimitação, demarcação e titulação das terras quilombolas é conduzida pelo INCRA (Superintendência Regional com jurisdição sobre a área), sem prejuízo da competência concorrente de Estados, DF e Municípios quando a terra identificada for de domínio deles.",
+      tecnico:{resumo:"A identificação, delimitação, demarcação e titulação das terras quilombolas são conduzidas pelo INCRA, pela Superintendência Regional com jurisdição sobre a área, sem prejuízo da competência concorrente de Estados, Distrito Federal e Municípios. O pedido pode ser feito sem a certidão da Fundação Cultural Palmares, mas as etapas seguintes só começam depois dela.",
         quem:"INCRA — Superintendência Regional.",
-        doc:["Requerimento da comunidade/associação quilombola","Certidão de Autodefinição da FCP (documento de instrução padrão, não requisito legal)"],
-        atencao:["O pedido pode, segundo a prática descrita pelo próprio INCRA, ser feito até verbalmente, sendo reduzido a termo por servidor.","Quando as terras forem de domínio de Estado, DF ou Município, o INCRA encaminha o processo ao ente responsável pela titulação."]},
-      cidadao:{resumo:"Depois que a comunidade se autodefine, o próximo passo é procurar a Superintendência Regional do INCRA mais próxima para pedir a abertura do processo de titulação. O pedido pode até ser feito de forma verbal — um servidor registra por escrito.",
-        quem:"A Superintendência Regional do INCRA responsável pela sua região.",
-        doc:["Certidão de Autodefinição da FCP, se já tiver"],
-        atencao:["Vocês não precisam ter todos os documentos prontos para dar entrada — o processo técnico detalhado vem depois."]}
+        etapas:["Requerimento à Superintendência Regional, pela comunidade, por interessado ou entidade; o INCRA também pode abrir de ofício (IN 57/2009, art. 7º) — Comunidade ou INCRA", "Informação sobre a localização do território (art. 7º, §1º) — Comunidade", "Apresentação da certidão da Fundação Cultural Palmares, sem a qual as etapas seguintes não começam (art. 7º, §3º) — Comunidade", "Comunicação da abertura aos órgãos do art. 12, como SPU, FUNAI, ICMBio e IPHAN (art. 7º, §4º) — Superintendente Regional", "Reuniões com a comunidade e o Grupo Técnico para apresentar os trabalhos (art. 8º) — Superintendência Regional"],
+        doc:["Requerimento da comunidade ou associação quilombola", "Informação sobre a localização do território", "Certidão de Autodefinição da Fundação Cultural Palmares"],
+        atencao:["O pedido pode, segundo a prática descrita pelo próprio INCRA, ser feito até verbalmente, sendo reduzido a termo por servidor.", "Terras de domínio de Estado, Distrito Federal ou Município: o INCRA encaminha o processo ao ente responsável pela titulação (IN 57/2009, art. 20)."]},
+      cidadao:{resumo:"Depois que a comunidade se reconhece como quilombola, o próximo passo é pedir ao INCRA o título da terra. O INCRA é o órgão do governo que cuida da terra.",
+        quem:"O INCRA do seu estado.",
+        etapas:["Vocês vão ao INCRA e pedem para abrir o processo", "Vocês contam onde fica a terra da comunidade", "Vocês entregam a certidão da Fundação Palmares, o papel que diz que a comunidade é quilombola. Sem ela, o INCRA não começa o trabalho", "O INCRA avisa os outros órgãos do governo", "A equipe do INCRA vai conversar com vocês e explicar como vai ser"],
+        doc:["Certidão da Fundação Palmares"],
+        atencao:["Vocês podem fazer o pedido falando. Um servidor escreve para vocês.", "Ainda não têm a certidão? Peçam logo, porque o trabalho do INCRA depende dela."]}
     },
     "quilombola-rtid":{
       processo:"Elaboração do RTID (Relatório Técnico de Identificação e Delimitação)", status:"resumo",
@@ -1295,38 +1317,55 @@
     },
     "quilombola-imoveis-publicos-particulares":{
       processo:"Identificação de Imóveis Públicos e Particulares no Território", status:"resumo",
-      tecnico:{resumo:"O tratamento varia conforme a titularidade: terras públicas federais (INCRA e SPU conjuntamente); terras da União ocupadas por particulares (medidas de retomada); terras estaduais/municipais (INCRA encaminha ao ente titular); imóveis particulares com título válido (desapropriação por interesse social, com indenização prévia em dinheiro); posse sem título válido (reassentamento ou indenização apenas das benfeitorias de boa-fé).",
-        quem:"INCRA + SPU (terras da União); ente estadual/municipal titular (terras públicas não federais).",
-        doc:[], atencao:["Decreto nº 4.887/2003, arts. 10, 12, 13 e 14."]},
-      cidadao:{resumo:"Dentro do território reconhecido pode haver terra pública (que o governo assume) e terrenos de pessoas de fora com escritura. Quem tem escritura válida recebe indenização em dinheiro e sai da área; quem ocupa sem escritura pode ter direito a indenização só pelas benfeitorias (o que construiu ou plantou), não pela terra.",
-        quem:"O INCRA cuida dessa parte do processo.", doc:[], atencao:[]}
+      tecnico:{resumo:"O tratamento varia conforme a titularidade de cada área identificada no RTID: terras da União, terras de Estados e Municípios, imóveis particulares com título válido e ocupações sem título (IN 57/2009, arts. 18 a 22; Decreto nº 4.887/2003, arts. 10 a 14).",
+        quem:"INCRA; SPU (terras da União); ente estadual ou municipal titular.",
+        etapas:["Levantamento fundiário dos imóveis e ocupações incidentes, dentro do RTID (IN 57/2009, art. 10) — Grupo Técnico do INCRA", "Terrenos de marinha, marginais, ilhas e lagos: envio à SPU, que emite o título (art. 18) — INCRA e SPU", "Posse particular sobre área da União: medidas para retomada (art. 19) — Superintendência Regional", "Terras de Estado, Distrito Federal ou Município: envio do processo ao ente titular, com possibilidade de convênio (art. 20) — INCRA e ente titular", "Imóvel particular com título válido: desapropriação (art. 21) — Superintendência Regional", "Ocupantes não quilombolas: reassentamento de agricultores que atendam à legislação agrária ou indenização de benfeitorias de boa-fé (art. 22; Decreto 4.887/2003, art. 14) — INCRA"],
+        doc:[],
+        atencao:["Um decreto assinado em 30/11/2026 simplifica a titulação em áreas públicas federais; o texto ainda não foi analisado neste protótipo."]},
+      cidadao:{resumo:"Dentro da terra de vocês pode haver terra do governo e terra que está no nome de gente de fora. Cada caso tem um caminho.",
+        quem:"O INCRA.",
+        etapas:["O INCRA procura saber de quem é, no papel, cada pedaço da terra de vocês", "Terra do governo federal: o próprio governo federal resolve", "Terra do estado ou da prefeitura: o INCRA manda o processo para eles, que dão o título", "Terra com dono e escritura que vale: o governo paga o dono e a terra passa para a comunidade", "Gente de fora sem escritura: pode ir para outra terra ou receber pela casa, pela cerca e pela roça que fez de boa-fé, isto é, sem saber que a terra era de vocês"],
+        doc:[],
+        atencao:["Contem ao INCRA quem mora na terra e há quanto tempo. Isso ajuda no trabalho."]}
     },
     "quilombola-desapropriacao":{
       processo:"Desapropriação e Indenização de Ocupantes Não Quilombolas", status:"resumo",
-      tecnico:{resumo:"Instrumento: Decreto de Desapropriação por Interesse Social, editado pelo Presidente da República (o INCRA instrui, avalia e propõe). Indenização em dinheiro, a preço de mercado, cobrindo terra nua e benfeitorias para títulos válidos.",
-        quem:"INCRA (instrução); Presidência da República (decreto expropriatório).", doc:[],
-        atencao:["A base legal geral da desapropriação por interesse social não foi confirmada por leitura direta de texto oficial nesta pesquisa — conferir antes de uso formal.","A fonte orçamentária exata das indenizações não foi especificada nas normas consultadas."]},
-      cidadao:{resumo:"Se ainda existe um dono de fora com escritura válida dentro do território já reconhecido, o governo federal desapropria essa área e paga uma indenização justa em dinheiro, pelo valor de mercado.",
-        quem:"O INCRA instrui o processo; a decisão final é da Presidência da República.", doc:[],
-        atencao:["Esse processo pode ser demorado — tenha paciência e busque acompanhamento do INCRA."]}
+      tecnico:{resumo:"Imóveis particulares com título válido dentro do território são desapropriados por interesse social. O decreto é da Presidência da República; o INCRA avalia os imóveis e conduz a ação, com base na Lei nº 4.132/1962 e no Decreto nº 4.887/2003, art. 13.",
+        quem:"INCRA (avaliação e ação); Presidência da República (decreto); Justiça Federal.",
+        etapas:["Levantamento da cadeia dominial dos imóveis, entre a publicação do RTID e a portaria (IN INCRA nº 128/2022; Decreto 4.887/2003, art. 13, §2º) — INCRA", "Portaria de reconhecimento (IN 57/2009, art. 17) — Presidente do INCRA", "Decreto que declara o interesse social dos imóveis com título válido — Presidência da República", "Avaliação de cada imóvel particular, com vistoria (Decreto 4.887/2003, art. 13) — INCRA", "Ação de desapropriação, pelas regras da utilidade pública (Lei nº 4.132/1962, art. 5º) — INCRA e Justiça Federal", "Imissão na posse, que o juiz pode autorizar antes do fim da ação se houver urgência e depósito integral do valor (Decreto-Lei nº 3.365/1941) — Justiça Federal", "Registro do imóvel em nome do INCRA, para posterior titulação (regra geral, sem artigo próprio na IN 57/2009) — INCRA e cartório"],
+        doc:[],
+        atencao:["A Lei nº 4.132/1962 (art. 3º) dá 2 anos, a partir do decreto, para efetivar a desapropriação. Há estudo jurídico que defende que esse prazo não se aplica a territórios quilombolas.", "A fonte orçamentária das indenizações não foi especificada nas normas consultadas."]},
+      cidadao:{resumo:"Às vezes um pedaço da terra de vocês tem dono de fora, com escritura que vale. Nesse caso, o governo paga esse dono e a terra passa para a comunidade.",
+        quem:"O INCRA.",
+        etapas:["O INCRA confere se a escritura do dono de fora vale mesmo", "O INCRA publica a portaria com os limites da terra de vocês", "O Presidente da República assina um decreto que permite ao governo ficar com a terra desse dono e pagar por ela", "Um técnico calcula quanto a terra vale", "O caso vai para a Justiça e o dono recebe o dinheiro. Se for urgente, o juiz pode liberar a terra antes de o processo acabar", "A terra fica no nome do INCRA e depois entra no título da comunidade"],
+        doc:[],
+        atencao:["Quem paga é o governo. A comunidade não paga nada.", "Pode demorar. Perguntem sempre ao INCRA em que ponto está o processo."]}
     },
     "quilombola-titulacao":{
       processo:"Titulação Coletiva", status:"resumo",
-      tecnico:{resumo:"O título é coletivo e pró-indiviso, outorgado em nome da associação legalmente constituída que representa a comunidade (não a pessoas físicas individualmente), com cláusulas de inalienabilidade, imprescritibilidade e impenhorabilidade — título de propriedade definitiva, não uma Concessão de Direito Real de Uso. Expedição gratuita.",
-        quem:"INCRA (expedição); associação quilombola (titular).", doc:[],
-        atencao:["A associação legalmente constituída precisa estar pronta para ser a titular — regularizar o estatuto e a diretoria antes dessa fase evita atrasos.","Não confundir com Concessão de Direito Real de Uso (CDRU), que aparece em normas estaduais gerais de terras públicas, mas não no rito federal quilombola."]},
-      cidadao:{resumo:"O título não vai para uma pessoa, vai para a associação que representa toda a comunidade — e vem com a garantia de que a terra nunca pode ser vendida, penhorada ou perdida por não uso. É gratuito, a comunidade não paga nada por isso.",
-        quem:"O INCRA expede; a associação da comunidade recebe.",
-        doc:["Estatuto e ata de diretoria da associação em dia"],
-        atencao:["Mantenham a associação da comunidade regularizada — ela é quem recebe e representa o título."]}
+      tecnico:{resumo:"O título é coletivo e pró-indiviso, outorgado em nome da associação legalmente constituída que representa a comunidade, com cláusulas de inalienabilidade, imprescritibilidade e impenhorabilidade. É título de domínio, e sua expedição é gratuita.",
+        quem:"INCRA (expedição); associação quilombola (titular).",
+        etapas:["Associação legalmente constituída, com estatuto e diretoria em dia (Decreto 4.887/2003, art. 17) — Comunidade", "Áreas públicas e particulares resolvidas conforme a situação de cada uma (IN 57/2009, arts. 18 a 22) — INCRA e entes titulares", "Demarcação conforme a norma técnica de georreferenciamento (art. 23) — INCRA", "Opcional: Concessão de Direito Real de Uso (CDRU) provisória nas áreas dos arts. 19 e 20, enquanto o título não sai (art. 24, §1º) — Comunidade e INCRA", "Emissão do título coletivo e pró-indiviso em nome da associação (art. 24) — Presidente do INCRA", "Entrega sem custo, qualquer que seja o tamanho da área (art. 25) — Superintendência Regional"],
+        doc:["Estatuto e ata de eleição da diretoria da associação"],
+        atencao:["Regularizar o estatuto e a diretoria da associação antes dessa fase evita atrasos.", "A CDRU provisória não substitui nem dispensa o título de domínio (IN 57/2009, art. 24, §2º)."]},
+      cidadao:{resumo:"O título é o papel que garante a terra para a comunidade. Ele sai para todos, no nome da associação, e não para uma pessoa só.",
+        quem:"O INCRA entrega o título. A associação da comunidade recebe.",
+        etapas:["Deixem a associação em dia, com a diretoria eleita e os papéis certos. O título sai no nome dela", "O INCRA resolve o caso de cada pedaço da terra", "Uma equipe mede a terra e marca os limites", "Se a terra é do governo e o título está demorando, perguntem ao INCRA sobre a concessão de uso: é um papel provisório que garante o uso da terra até o título sair", "O título sai para a comunidade toda. É de graça"],
+        doc:["Estatuto e ata da diretoria da associação em dia"],
+        atencao:["A terra com título não pode ser vendida nem tomada por dívida."]}
     },
     "quilombola-registro":{
       processo:"Registro em Cartório e Consolidação Territorial Final", status:"resumo",
-      tecnico:{resumo:"O título é registrado no Serviço Registral de Imóveis da comarca onde se situa o território, com registro cadastral interno pela Superintendência Regional do INCRA. Emissão e registro são gratuitos.",
-        quem:"INCRA + Cartório de Registro de Imóveis competente.", doc:[],
-        atencao:["Não há detalhamento procedimental específico de como o cartório processa esse registro (prazo, documentos exigidos) — presume-se aplicação geral da Lei de Registros Públicos, sem confirmação textual específica para o título quilombola."]},
-      cidadao:{resumo:"Depois de receber o título, falta um último passo: registrá-lo no cartório da região onde fica o território. Esse registro também é gratuito.",
-        quem:"O INCRA encaminha ao Cartório de Registro de Imóveis da comarca.", doc:[], atencao:[]}
+      tecnico:{resumo:"O título é registrado no Serviço Registral de Imóveis da comarca onde se situa o território, sem ônus para a comunidade, com registro cadastral pela Superintendência Regional do INCRA.",
+        quem:"INCRA e Cartório de Registro de Imóveis competente.",
+        etapas:["Conferência dos dados do título: associação, área, limites e município (boa prática, não exigência da norma) — Associação e INCRA", "Registro do título no cartório de imóveis da comarca, sem ônus para a comunidade (IN 57/2009, art. 24) — INCRA e cartório", "Registro cadastral do imóvel titulado (arts. 25 e 27) — Superintendência Regional", "Envio das informações de patrimônio cultural à Fundação Cultural Palmares e ao IPHAN (art. 30) — Superintendência Regional", "Assistência jurídica para defesa da posse após o título (Decreto 4.887/2003, art. 16) — Fundação Cultural Palmares"],
+        doc:["Título de domínio expedido pelo INCRA"],
+        atencao:["As normas consultadas não detalham o procedimento do cartório para esse registro (prazo, documentos); presume-se a aplicação da Lei de Registros Públicos."]},
+      cidadao:{resumo:"O título saiu. Falta registrar no cartório, para ninguém poder dizer que a terra é de outro.",
+        quem:"O INCRA e o cartório de imóveis da região.",
+        etapas:["Leiam o título com calma. Vejam se o nome da associação e o tamanho da terra estão certos", "O título é levado ao cartório da região para ser registrado. Vocês não pagam", "Peçam no cartório uma cópia do registro, chamada matrícula, e guardem bem", "Se alguém invadir ou ameaçar a terra, procurem a Fundação Palmares e a Defensoria Pública"],
+        doc:["O título da terra"],
+        atencao:["Se tiverem dúvida, procurem a Defensoria Pública. O atendimento é de graça."]}
     },
 
     "indigena-demanda":{
@@ -1391,7 +1430,7 @@
   };
   var AVISOS = {
     quilombola:{
-      tecnico:"Em 30/11/2026 o governo federal assinou decreto que simplifica a titulação de territórios quilombolas em áreas públicas federais e anunciou nova Instrução Normativa do INCRA. Até a consulta (dez/2026), a página do INCRA ainda listava a IN nº 57/2009 como vigente. Esta orientação segue a IN 57/2009: confira o Diário Oficial antes de usar.",
+      tecnico:"Em 30/11/2026 o governo federal assinou decreto que simplifica a titulação de territórios quilombolas em áreas públicas federais e anunciou nova Instrução Normativa do INCRA. Na consulta de dez/2026, a página do INCRA ainda listava a IN nº 57/2009 como vigente e o texto da nova norma não foi localizado. Esta orientação segue a IN 57/2009: confira o Diário Oficial antes de usar.",
       cidadao:"As regras de titulação estão mudando: em 30/11/2026 o governo anunciou normas novas para simplificar o processo. Pergunte ao INCRA qual regra vale hoje para a sua comunidade.",
       url:"https://www.gov.br/incra/pt-br/assuntos/noticias/cerimonia-no-planalto-marca-entrega-de-titulos-e-assinatura-de-decretos-para-comunidades-quilombolas", fonte:"Notícia do INCRA"
     },
@@ -1596,6 +1635,7 @@
   });
 
   function parseEtapa(raw){
+    if(state.modo !== "tecnico") return {atividade: raw, responsavel: null};
     var sep = " — ";
     var idx = raw.lastIndexOf(sep);
     if(idx === -1) return {atividade: raw, responsavel: null};
@@ -1633,9 +1673,9 @@
     {re: /anuência.*confrontant/i,
       texto:"Concordância formal dos proprietários dos imóveis confrontantes com os novos limites, exigida nas retificações que alterem limites já registrados. Quem não assinar é notificado e, sem impugnação em 15 dias, a anuência é presumida (Lei nº 6.015/1973, art. 213, §§2º e 4º)."},
     {re: /estudo antropológico|levantamento fundiário.*documental.*geoespacial|cadastro socioeconômico das famílias/i,
-      texto:"Componente do Relatório Técnico de Identificação e Delimitação (RTID), cujo conteúdo mínimo está definido no art. 5º da Instrução Normativa INCRA nº 57/2009: levantamentos antropológico, fundiário, cartográfico, agronômico e ambiental, e cadastramento socioeconômico das famílias do território. Executado por equipe técnica multidisciplinar do INCRA ou sob sua supervisão, nos termos do Decreto nº 4.887/2003. A norma não nomeia CAR/SIGEF como instrumentos obrigatórios do componente cartográfico — seu uso é inferência técnica razoável, não exigência expressa confirmada no texto."},
+      texto:"Componente do Relatório Técnico de Identificação e Delimitação (RTID), cujo conteúdo mínimo está definido no art. 10 da Instrução Normativa INCRA nº 57/2009: levantamentos antropológico, fundiário, cartográfico, agronômico e ambiental, e cadastramento socioeconômico das famílias do território. Executado por equipe técnica multidisciplinar do INCRA ou sob sua supervisão, nos termos do Decreto nº 4.887/2003. A norma não nomeia CAR/SIGEF como instrumentos obrigatórios do componente cartográfico — seu uso é inferência técnica razoável, não exigência expressa confirmada no texto."},
     {re: /reunião da comunidade para formalizar a autodefinição|registro formal da autodefinição|certidão de autodefinição pela fcp|comunidade se reúne e registra.*ata.*autodefinir|pede a certidão de autodefinição.*fundação cultural palmares|protocolo.*certidão.*fundação cultural palmares/i,
-      texto:"A autoatribuição como remanescente de quilombo é ato de livre iniciativa da própria comunidade — critério de autodefinição previsto no art. 2º, §1º, do Decreto nº 4.887/2003, que remete aos critérios de autoidentificação da Convenção 169 da OIT. A certidão emitida pela Fundação Cultural Palmares, quando solicitada, tem natureza declaratória e instrutória: facilita a instrução do processo no INCRA, mas não é condição para a existência do direito. Pedido feito pelo portal gov.br (serviço \"Obter certidão de autodefinição de comunidade remanescente de quilombo\") ou pelo e-mail quilombo@palmares.gov.br, conforme a Portaria FCP nº 85/2026."},
+      texto:"A autoatribuição como remanescente de quilombo é ato de livre iniciativa da própria comunidade — critério de autodefinição previsto no art. 2º, §1º, do Decreto nº 4.887/2003, que remete aos critérios de autoidentificação da Convenção 169 da OIT. A certidão emitida pela Fundação Cultural Palmares, quando solicitada, tem natureza declaratória e instrutória: não é condição para a existência do direito, mas os trabalhos do INCRA só começam depois dela (IN INCRA nº 57/2009, art. 7º, §3º). Pedido feito pelo portal gov.br (serviço \"Obter certidão de autodefinição de comunidade remanescente de quilombo\") ou pelo e-mail quilombo@palmares.gov.br, conforme a Portaria FCP nº 85/2026."},
     {re: /processamento dos dados.*coordenadas|pós-processamento|ajuste da poligonal/i,
       texto:"Etapa de gabinete posterior à coleta em campo: pós-processamento das coordenadas GNSS, ajuste da poligonal (fechamento angular e linear dentro da precisão posicional exigida pela Norma Técnica de Georreferenciamento do INCRA — 0,50 m em limites artificiais, 3,00 m em limites naturais e 7,50 m em limites inacessíveis) e cálculo analítico de área e perímetro, antes da elaboração da planta e do memorial descritivo."},
     {re: /abertura de (novas? )?matrículas? no cartório|registro no cartório de imóveis|requerimento de unificação ao cartório|encerramento das matrículas anteriores|protocolo e análise no cartório de imóveis/i,
@@ -1926,8 +1966,8 @@
         '<g class="astro-ring-mech" id="astroRing">' + astroTickMarks() + astroSpokes(n) + '</g>' +
         astroDegreeLabels() + astroCardinals() +
         '<g class="astro-needle-group">' +
-          '<polygon class="astro-needle-n" points="150,24 158,150 150,140 142,150"></polygon>' +
-          '<polygon class="astro-needle-s" points="150,222 158,150 150,160 142,150"></polygon>' +
+          '<polygon class="astro-needle-n" points="150,' + (opts.flatWedges ? 97 : 24) + ' 158,150 150,140 142,150"></polygon>' +
+          '<polygon class="astro-needle-s" points="150,' + (opts.flatWedges ? 203 : 222) + ' 158,150 150,160 142,150"></polygon>' +
         '</g>' +
         '<circle cx="150" cy="150" r="11" class="astro-pivot-ring"></circle>' +
         '<circle cx="150" cy="150" r="5.5" class="astro-center-pin"></circle>' +
@@ -1974,7 +2014,7 @@
       pill.style.top = topPct + "%";
       pill.style.width = pillWidth + "px";
       if(rich){
-        pill.innerHTML = '<span class="astro-ic">'+(opt.icon||"")+'</span><strong>'+quebravel(opt.label)+'</strong>' +
+        pill.innerHTML = '<span class="astro-ic">'+(opt.icon||"")+'</span><strong>'+(opts.flatWedges ? opt.label : quebravel(opt.label))+'</strong>' +
           (opt.desc ? '<span class="astro-desc">'+opt.desc+'</span>' : "");
         if(opts.wedgeColors && opts.wedgeColors[i]) pill.style.setProperty("--wedge-glow", opts.wedgeColors[i].glow);
       } else {
@@ -2281,7 +2321,8 @@
           detailBtn.addEventListener("click", function(){
             openEtapaDetail(r.processo, i, totalEtapas, parsed.atividade, parsed.responsavel);
           });
-          card.appendChild(detailBtn);
+          // Sem detalhe cadastrado, a lupa não aparece: ela só repetiria o que já está no cartão.
+          if(buscarDetalheTecnico(parsed.atividade)) card.appendChild(detailBtn);
 
           etList.appendChild(card);
         });
