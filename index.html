@@ -279,7 +279,11 @@
   .astro-wrap{position:relative; width:min(320px, 84%); aspect-ratio:1/1; margin:0 auto;}
   .astro-wrap.astro-wrap-wide{width:min(420px, 92%);}
   .astro-svg{width:100%; height:100%; display:block; overflow:visible;}
-  .astro-ring-mech{transform-origin:150px 150px; transition:transform .65s cubic-bezier(.22,1,.36,1);}
+  .astro-ring-mech{}
+  .catraca-dentes{fill:none; stroke:color-mix(in srgb, var(--accent) 45%, var(--line)); stroke-width:1.4; stroke-linejoin:round;}
+  .catraca-lingueta{fill:var(--accent); transform-origin:150px -5px;}
+  .astro-wrap.girando .wedge-fill, .astro-wrap.girando .astro-wedge, .astro-wrap.girando .astro-ic{filter:none !important; transition:none;}
+  .astro-stage .astro-wrap-grande{margin-top:10px;}
   .astro-cardinal{font-family:var(--font-display); font-size:9px; font-weight:700; fill:var(--muted); opacity:0.75;}
   .astro-degree{font-family:var(--font-body); font-size:6.5px; font-weight:500; fill:var(--muted); opacity:0.5;}
   .astro-needle-group{filter:drop-shadow(0 1px 3px rgba(0,0,0,0.4));}
@@ -1559,7 +1563,6 @@
     });
     document.getElementById("coverAboutBtn").addEventListener("click", openAbout);
   }
-  var astroRotation = 0;
   var astroLock = false;
   var currentAstroWrap = null;
   var currentAstroPills = null;
@@ -1944,9 +1947,22 @@
       .replace(/Cooperação/g, "Coope&shy;ração").replace(/Quilombola/g, "Quilom&shy;bola").replace(/\//g, "/<wbr>");
   }
 
+  var DENTES = 48;
+  function dentesCatraca(){
+    // Dentes assimétricos (serra), como numa catraca: sobem devagar e caem de uma vez.
+    var d = "", passo = 360 / DENTES;
+    for(var i=0;i<DENTES;i++){
+      var a = (-90 + i*passo) * Math.PI/180, b = (-90 + (i+1)*passo) * Math.PI/180;
+      d += (i ? "L" : "M") + (150+143.5*Math.cos(a)).toFixed(2) + " " + (150+143.5*Math.sin(a)).toFixed(2) +
+        "L" + (150+148.5*Math.cos(b)).toFixed(2) + " " + (150+148.5*Math.sin(b)).toFixed(2);
+    }
+    return '<path class="catraca-dentes" d="' + d + 'Z"></path>';
+  }
+  var semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var ultimaRoda = null;
+
   function renderAstrolabe(opts){
     astroLock = false;
-    astroRotation = 0;
     var selectedIndex = null;
 
     if(opts.onBack){
@@ -1976,12 +1992,11 @@
     astroWrap.className = "astro-wrap" + (grande ? " astro-wrap-grande" + (n <= 3 ? " tres" : "") : (rich ? " astro-wrap-wide" : ""));
     astroWrap.innerHTML =
       '<svg class="astro-svg" viewBox="0 0 300 300" aria-hidden="true">' +
-        '<circle cx="150" cy="150" r="146" fill="none" stroke="var(--line)" stroke-width="2"></circle>' +
         (grande ? '' : '<circle cx="150" cy="150" r="118" fill="none" stroke="var(--line)" stroke-width="1"></circle>') +
-        astroWedges(n, opts.wedgeColors, grande) +
         '<circle cx="150" cy="150" r="' + (grande ? 48 : 58) + '" fill="none" stroke="var(--line)" stroke-width="1"></circle>' +
-        '<g class="astro-ring-mech" id="astroRing">' + (grande ? '' : astroTickMarks() + astroSpokes(n)) + '</g>' +
+        '<g class="astro-ring-mech" id="astroRing">' + dentesCatraca() + astroWedges(n, opts.wedgeColors, grande) + (grande ? '' : astroTickMarks() + astroSpokes(n)) + '</g>' +
         (grande ? '' : astroDegreeLabels() + astroCardinals()) +
+        '<path class="catraca-lingueta" d="M145 -5 L155 -5 L151.5 6 Z"></path>' +
         '<g class="astro-needle-group">' +
           '<polygon class="astro-needle-n" points="150,' + (agulhaCurta ? 150 - agulhaCurta : 24) + ' 158,150 150,140 142,150"></polygon>' +
           '<polygon class="astro-needle-s" points="150,' + (agulhaCurta ? 150 + agulhaCurta : 222) + ' 158,150 150,160 142,150"></polygon>' +
@@ -2048,14 +2063,53 @@
           w.classList.toggle("wedge-active", wi===i);
           w.classList.toggle("wedge-dim", wi!==i);
         });
-        var ring = astroWrap.querySelector("#astroRing");
-        astroRotation += 300 + i * 11;
-        if(ring) ring.style.transform = "rotate(" + astroRotation + "deg)";
-        setTimeout(function(){ opts.onPick(opt.value); }, 550);
+        // Gira pelo caminho mais curto até a fatia escolhida parar no ponteiro.
+        var alvo = -i * 360/n, delta = ((alvo - anguloRoda) % 360 + 540) % 360 - 180;
+        if(Math.abs(delta) < 1) delta = 360;
+        var dur = semMovimento.matches ? 0 : 520 + Math.abs(delta) * 1.6;
+        girar(anguloRoda + delta, dur);
+        setTimeout(function(){ if(astroWrap.isConnected) opts.onPick(opt.value); }, dur + 230);
       });
       pills.push(pill);
       labelsLayer.appendChild(pill);
     });
+
+    var ringEl = astroWrap.querySelector("#astroRing"), linguetaEl = astroWrap.querySelector(".catraca-lingueta");
+    var anguloRoda = 0, giroId = 0;
+    function posicionar(graus){
+      anguloRoda = graus;
+      ringEl.setAttribute("transform", "rotate(" + graus.toFixed(2) + " 150 150)");
+      pills.forEach(function(pill, i){
+        var a = (-90 + i*(360/n) + graus) * Math.PI/180;
+        pill.style.left = (50 + radiusPct*Math.cos(a)) + "%";
+        pill.style.top = (50 + radiusPct*Math.sin(a)) + "%";
+      });
+    }
+    function girar(destino, dur){
+      var id = ++giroId, origem = anguloRoda, t0 = null, passo = 360/DENTES;
+      if(!dur){ posicionar(destino); return; }
+      astroWrap.classList.add("girando");
+      function quadro(t){
+        if(id !== giroId || !astroWrap.isConnected) return;
+        if(t0 === null) t0 = t;
+        var x = Math.min(1, (t - t0)/dur);
+        // Desacelera, passa um pouco do ponto e volta, como a catraca ao travar.
+        var c = 0.9, y = 1 + (c+1)*Math.pow(x-1,3) + c*Math.pow(x-1,2);
+        posicionar(origem + (destino - origem)*y);
+        var fase = ((anguloRoda % passo) + passo) % passo / passo;
+        linguetaEl.style.transform = x < 1 ? "rotate(" + (fase*16).toFixed(1) + "deg)" : "";
+        if(x < 1) requestAnimationFrame(quadro);
+        else astroWrap.classList.remove("girando");
+      }
+      requestAnimationFrame(quadro);
+    }
+    // Uma volta ao abrir cada roda; não repete ao trocar de modo ou de tamanho de tela.
+    var chaveRoda = [state.step, state.territorio, state.esfera].join("|");
+    if(chaveRoda !== ultimaRoda && !semMovimento.matches){
+      posicionar(-360);
+      girar(0, 1300);
+    }
+    ultimaRoda = chaveRoda;
 
     // Referências para o reajuste ao redimensionar a janela/girar o celular (ver
     // relayoutAstroPills, registrada uma única vez perto do topo do script).
@@ -2180,6 +2234,7 @@
       shellEl.style.display = "none";
       disclaimerEl.style.display = "none";
       coverEl.style.display = "block";
+      ultimaRoda = null;
       renderCover();
       return;
     }
@@ -2187,6 +2242,7 @@
     disclaimerEl.style.display = "";
     coverEl.style.display = "none";
 
+    if(state.step === "resultado") ultimaRoda = null;
     crumbs();
     cardEl.innerHTML = "";
     cardEl.classList.remove("fade-in");
