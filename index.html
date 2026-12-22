@@ -357,8 +357,16 @@
     .astro-label.rich.flat .astro-desc{display:none;}
   }
 
-  .situ-layout{display:grid; grid-template-columns:1fr; gap:24px; align-items:start;}
-  @media (min-width:920px){ .situ-layout{grid-template-columns:1fr 272px;} }
+  .situ-layout{display:grid; grid-template-columns:minmax(0,1fr); gap:24px; align-items:start;}
+  .astro-wrap.astro-wrap-grande{width:min(620px, 100%);}
+  .astro-wrap.astro-wrap-grande.tres{width:min(500px, 100%);}
+  .astro-label.rich.flat.na-fatia{padding:0; gap:3px;}
+  .astro-label.rich.flat.na-fatia .astro-ic{font-size:1.35rem;}
+  .astro-label.rich.flat.na-fatia strong{font-size:0.8rem; line-height:1.2;}
+  .astro-label.rich.flat.na-fatia.apertada strong{font-size:0.74rem;}
+  @media (min-width:701px){
+    .situ-layout .situ-fases{flex-direction:row; flex-wrap:wrap; gap:8px 18px;}
+  }
   .situ-aside{
     background:rgba(255,255,255,0.03); border:1px solid var(--line); border-radius:14px;
     padding:20px; font-size:0.85rem;
@@ -1563,12 +1571,19 @@
   // que isso por causa do padding do card. Os valores abaixo são as mesmas proporções
   // já validadas visualmente em telas largas (ex.: 160/420), só que agora recalculadas
   // a partir do tamanho que o disco de fato ocupa.
+  // Roda grande (9 a 11 situações): o rótulo fica dentro da própria fatia.
+  var RODA_GRANDE = {inr:50, outr:141, raioPct:33.6, raioPct3:31.3};
+  function larguraRodaGrande(n, wrapPx, i){
+    // Três fatias: a de cima é mais larga que as de baixo.
+    if(n <= 3) return Math.round(wrapPx * (i === 0 ? 0.36 : 0.26));
+    return Math.min(132, Math.floor(2 * (RODA_GRANDE.raioPct/100) * wrapPx * Math.sin(Math.PI/n) * 0.92));
+  }
   function getRadiusPct(n, flat){
     if(flat) return 32;
     return n <= 5 ? 37 : (n <= 7 ? 40 : (n <= 9 ? 44 : (n <= 11 ? 49 : 50)));
   }
   function pillWidthRatio(rich, n){
-    if(rich) return n <= 3 ? 0.375 : (n <= 7 ? 0.28 : (n <= 9 ? 0.245 : 0.205));
+    if(rich) return n <= 3 ? 0.29 : (n <= 7 ? 0.28 : (n <= 9 ? 0.245 : 0.205));
     return n <= 5 ? 0.294 : (n <= 7 ? 0.256 : (n <= 9 ? 0.225 : 0.194));
   }
   // Teto de largura pela distância real entre dois rótulos vizinhos no círculo (corda),
@@ -1593,8 +1608,8 @@
     if(!currentAstroWrap || !currentAstroPills || !currentAstroMeta) return;
     var wrapPx = currentAstroWrap.getBoundingClientRect().width;
     if(!wrapPx) return;
-    var w = computePillWidth(currentAstroMeta.rich, currentAstroMeta.n, wrapPx, currentAstroMeta.flat);
-    currentAstroPills.forEach(function(pill){ pill.style.width = w + "px"; });
+    var w = currentAstroMeta.grande ? larguraRodaGrande(currentAstroMeta.n, wrapPx) : computePillWidth(currentAstroMeta.rich, currentAstroMeta.n, wrapPx, currentAstroMeta.flat);
+    currentAstroPills.forEach(function(pill, i){ pill.style.width = (currentAstroMeta.grande ? larguraRodaGrande(currentAstroMeta.n, wrapPx, i) : w) + "px"; });
   }
   (function(){
     var resizeTimer = null;
@@ -1897,9 +1912,9 @@
     return s;
   }
 
-  function astroWedges(n, colors){
+  function astroWedges(n, colors, grande){
     if(!colors) return "";
-    var s = "", inr = 60, outr = 132;
+    var s = "", inr = grande ? RODA_GRANDE.inr : 60, outr = grande ? RODA_GRANDE.outr : 132;
     var gapDeg = n <= 3 ? 5 : (n <= 6 ? 3.5 : (n <= 9 ? 2 : 1.2));
     for(var i=0;i<n;i++){
       var center = -90 + i*(360/n);
@@ -1956,18 +1971,20 @@
     var astroWrap = document.createElement("div");
     var n = opts.options.length;
     var rich = !!opts.wedgeColors;
-    astroWrap.className = "astro-wrap" + (rich ? " astro-wrap-wide" : "");
+    var grande = rich;
+    var agulhaCurta = grande ? 46 : (opts.flatWedges ? 53 : 0);
+    astroWrap.className = "astro-wrap" + (grande ? " astro-wrap-grande" + (n <= 3 ? " tres" : "") : (rich ? " astro-wrap-wide" : ""));
     astroWrap.innerHTML =
       '<svg class="astro-svg" viewBox="0 0 300 300" aria-hidden="true">' +
         '<circle cx="150" cy="150" r="146" fill="none" stroke="var(--line)" stroke-width="2"></circle>' +
-        '<circle cx="150" cy="150" r="118" fill="none" stroke="var(--line)" stroke-width="1"></circle>' +
-        astroWedges(n, opts.wedgeColors) +
-        '<circle cx="150" cy="150" r="58" fill="none" stroke="var(--line)" stroke-width="1"></circle>' +
-        '<g class="astro-ring-mech" id="astroRing">' + astroTickMarks() + astroSpokes(n) + '</g>' +
-        astroDegreeLabels() + astroCardinals() +
+        (grande ? '' : '<circle cx="150" cy="150" r="118" fill="none" stroke="var(--line)" stroke-width="1"></circle>') +
+        astroWedges(n, opts.wedgeColors, grande) +
+        '<circle cx="150" cy="150" r="' + (grande ? 48 : 58) + '" fill="none" stroke="var(--line)" stroke-width="1"></circle>' +
+        '<g class="astro-ring-mech" id="astroRing">' + (grande ? '' : astroTickMarks() + astroSpokes(n)) + '</g>' +
+        (grande ? '' : astroDegreeLabels() + astroCardinals()) +
         '<g class="astro-needle-group">' +
-          '<polygon class="astro-needle-n" points="150,' + (opts.flatWedges ? 97 : 24) + ' 158,150 150,140 142,150"></polygon>' +
-          '<polygon class="astro-needle-s" points="150,' + (opts.flatWedges ? 203 : 222) + ' 158,150 150,160 142,150"></polygon>' +
+          '<polygon class="astro-needle-n" points="150,' + (agulhaCurta ? 150 - agulhaCurta : 24) + ' 158,150 150,140 142,150"></polygon>' +
+          '<polygon class="astro-needle-s" points="150,' + (agulhaCurta ? 150 + agulhaCurta : 222) + ' 158,150 150,160 142,150"></polygon>' +
         '</g>' +
         '<circle cx="150" cy="150" r="11" class="astro-pivot-ring"></circle>' +
         '<circle cx="150" cy="150" r="5.5" class="astro-center-pin"></circle>' +
@@ -1998,9 +2015,9 @@
 
     // Fatias integradas: centraliza o rótulo no meio do setor (raio 60–132 de 300 → 32%).
     var isFlat = !!(rich && opts.flatWedges);
-    var radiusPct = getRadiusPct(n, isFlat);
+    var radiusPct = grande ? (n <= 3 ? RODA_GRANDE.raioPct3 : RODA_GRANDE.raioPct) : getRadiusPct(n, isFlat);
     var wrapPx = astroWrap.getBoundingClientRect().width || (rich ? 420 : 320);
-    var pillWidth = computePillWidth(rich, n, wrapPx, isFlat);
+    var pillWidth = grande ? larguraRodaGrande(n, wrapPx) : computePillWidth(rich, n, wrapPx, isFlat);
 
     var pills = [];
     opts.options.forEach(function(opt, i){
@@ -2009,7 +2026,7 @@
       var topPct = 50 + radiusPct * Math.sin(angle);
       var pill = document.createElement("button");
       pill.type = "button";
-      pill.className = "astro-label" + (rich ? " rich" + (n > 6 ? " compact" : "") + (n >= 10 ? " tight" : "") + (opts.flatWedges ? " flat" : "") : "");
+      pill.className = "astro-label" + (rich ? " rich flat" + (grande ? (n > 3 ? " na-fatia" + (n >= 10 ? " apertada" : "") : "") : "") : "");
       pill.style.left = leftPct + "%";
       pill.style.top = topPct + "%";
       pill.style.width = pillWidth + "px";
@@ -2044,7 +2061,7 @@
     // relayoutAstroPills, registrada uma única vez perto do topo do script).
     currentAstroWrap = astroWrap;
     currentAstroPills = pills;
-    currentAstroMeta = {rich: rich, n: n, flat: isFlat};
+    currentAstroMeta = {rich: rich, n: n, flat: isFlat, grande: grande};
     relayoutAstroPills();
   }
 
